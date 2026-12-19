@@ -1,0 +1,785 @@
+{
+ "title": "Zentangle",
+ "order": 1,
+ "description": "Zentangle® tiles, Zendala tiles and Zentangle-inspired art (ZIA), many with a step-by-step video on YouTube.",
+ "intro": [],
+ "redirect_from": [
+  "/zentangle-inspired-artwork"
+ ],
+ "items": [
+  {
+   "image": "/images/artwork/zentangle/001.jpg",
+   "thumb": "/images/artwork/zentangle/thumb/001.jpg",
+   "width": 720,
+   "height": 468,
+   "title": "Let's Tangle Together #1 - Toodles, Pokeroot, Tipple, Pokeleaf",
+   "caption": "",
+   "video": "https://youtu.be/urXl0T34AIU"
+  },
+  {
+   "image": "/images/artwork/zentangle/002.jpg",
+   "thumb": "/images/artwork/zentangle/thumb/002.jpg",
+   "width": 720,
+   "height": 720,
+   "title": "Zentangle® Tile (3.5\" Square) - 'ENHANCE 01'",
+   "caption": "Tangles Used - Diva Dance",
+   "video": ""
+  },
+  {
+   "image": "/images/artwork/zentangle/003.jpg",
+   "thumb": "/images/artwork/zentangle/thumb/003.jpg",
+   "width": 720,
+   "height": 720,
+   "title": "Zentangle® Zendala Tile (circular) - 'ZENBUTTON 01'",
+   "caption": "",
+   "video": ""
+  },
+  {
+   "image": "/images/artwork/zentangle/004.jpg",
+   "thumb": "/images/artwork/zentangle/thumb/004.jpg",
+   "width": 720,
+   "height": 720,
+   "title": "Zentangle® Tile (3.5\" Square) - 'WELCOME 01'",
+   "caption": "Tangles Used - Shattuck, Tortuka, Huggins, Cadent",
+   "video": ""
+  },
+  {
+   "image": "/images/artwork/zentangle/005.jpg",
+   "thumb": "/images/artwork/zentangle/thumb/005.jpg",
+   "width": 720,
+   "height": 720,
+   "title": "ZIA (6\" Square) - 'FATHER'S DAY 01'",
+   "caption": "Tangles Used - Toodles, Father Celtic Knot,",
+   "video": ""
+  },
+  {
+   "image": "/images/artwork/zentangle/006.jpg",
+   "thumb": "/images/artwork/zentangle/thumb/006.jpg",
+   "width": 720,
+   "height": 720,
+   "title": "Zentangle® Tile (3.5\" Square) - 'ENHANCE 02'",
+   "caption": "Tangles Used -Printemp",
+   "video": ""
+  },
+  {
+   "image": "/images/artwork/zentangle/007.jpg",
+   "thumb": "/images/artwork/zentangle/thumb/007.jpg",
+   "width": 720,
+   "height": 734,
+   "title": "Zentangle® Tile (3.5\" Square) - 'HAPPY HEART'",
+   "caption": "Tangles Used - Flux, Ibex, Springkle, Tipple",
+   "video": ""
+  },
+  {
+   "image": "/images/artwork/zentangle/008.jpg",
+   "thumb": "/images/artwork/zentangle/thumb/008.jpg",
+   "width": 720,
+   "height": 720,
+   "title": "Zentangle® Tile (3.5\" Square) - 'HAPPY HEART PINK'",
+   "caption": "Tangles Used - Flux, Ibex, Springkle, Tipple",
+   "video": ""
+  },
+  {
+   "image": "/images/artwork/zentangle/009.jpg",
+   "thumb": "/images/artwork/zentangle/thumb/009.jpg",
+   "width": 720,
+   "height": 720,
+   "title": "Zentangle® Tile (3.5\" Square) - 'WAVY HEART'",
+   "caption": "Tangles Used - Ravel, Mooka, Tipple, Striping",
+   "video": ""
+  },
+  {
+   "image": "/images/artwork/zentangle/010.jpg",
+   "thumb": "/images/artwork/zentangle/thumb/010.jpg",
+   "width": 720,
+   "height": 720,
+   "title": "Zentangle® Tile (3.5\" Square) - 'ENTANGLED HEARTS'",
+   "caption": "Tangles Used - Diva Dance Rock n Roll, Diva Dance Waltz, Onamoto",
+   "video": ""
+  },
+  {
+   "image": "/images/artwork/zentangle/011.jpg",
+   "thumb": "/images/artwork/zentangle/thumb/011.jpg",
+   "width": 720,
+   "height": 720,
+   "title": "Zentangle® Tile (3.5\" Square) - 'HANGING HEARTS'",
+   "caption": "Tangles Used - Hearts Up & Down, Striping, VLace, Beadlines, RainDotty, Linked, Echoism",
+   "video": ""
+  },
+  {
+   "image": "/images/artwork/zentangle/012.jpg",
+   "thumb": "/images/artwork/zentangle/thumb/012.jpg",
+   "width": 720,
+   "height": 720,
+   "title": "Zentangle® Tile (3.5\" Square) - 'HEART 2 HEART'",
+   "caption": "Tangles Used - Printemp, Hurry, Bales, Florz",
+   "video": ""
+  },
+  {
+   "image": "/images/artwork/zentangle/013.jpg",
+   "thumb": "/images/artwork/zentangle/thumb/013.jpg",
+   "width": 720,
+   "height": 720,
+   "title": "Zentangle® Tile (3.5\" Square) - 'BOUQUET'",
+   "caption": "Tangles Used - Diva Dance, Sand Swirl , Tagh, Trinity, Fescu",
+   "video": ""
+  },
+  {
+   "image": "/images/artwork/zentangle/014.jpg",
+   "thumb": "/images/artwork/zentangle/thumb/014.jpg",
+   "width": 720,
+   "height": 720,
+   "title": "Zentangle® Tile (3.5\" Square) - 'Embedded Initials NP'",
+   "caption": "Tangles Used - Fescu with aura and rounding, Molygon",
+   "video": ""
+  },
+  {
+   "image": "/images/artwork/zentangle/015.jpg",
+   "thumb": "/images/artwork/zentangle/thumb/015.jpg",
+   "width": 720,
+   "height": 720,
+   "title": "ZIA(6\" Square) - 'CHIMES'",
+   "caption": "Tangles Used - Zen Gem, Striping, Festune,",
+   "video": ""
+  },
+  {
+   "image": "/images/artwork/zentangle/016.jpg",
+   "thumb": "/images/artwork/zentangle/thumb/016.jpg",
+   "width": 720,
+   "height": 720,
+   "title": "ZIA(6\" Square) - 'Mom #1'",
+   "caption": "Tangles Used - Onamoto, Tipple, Fescu, Beadlines, Flux",
+   "video": ""
+  },
+  {
+   "image": "/images/artwork/zentangle/017.jpg",
+   "thumb": "/images/artwork/zentangle/thumb/017.jpg",
+   "width": 720,
+   "height": 720,
+   "title": "ZIA(6\" Square) - 'Jewel Fun'",
+   "caption": "Tangles Used - Mooka, Springkle, Pokeroot, Tipple, Bubbles, Fescu",
+   "video": ""
+  },
+  {
+   "image": "/images/artwork/zentangle/018.jpg",
+   "thumb": "/images/artwork/zentangle/thumb/018.jpg",
+   "width": 720,
+   "height": 720,
+   "title": "ZIA(6\" Square) - 'Mystic Shell'",
+   "caption": "Tangles Used - Tipple",
+   "video": ""
+  },
+  {
+   "image": "/images/artwork/zentangle/019.jpg",
+   "thumb": "/images/artwork/zentangle/thumb/019.jpg",
+   "width": 720,
+   "height": 398,
+   "title": "ZIA(Phi Tile) - 'Wavy Shell'",
+   "caption": "Tangles Used - Onamoto,Scena",
+   "video": ""
+  },
+  {
+   "image": "/images/artwork/zentangle/020.jpg",
+   "thumb": "/images/artwork/zentangle/thumb/020.jpg",
+   "width": 720,
+   "height": 720,
+   "title": "",
+   "caption": "",
+   "video": ""
+  },
+  {
+   "image": "/images/artwork/zentangle/021.jpg",
+   "thumb": "/images/artwork/zentangle/thumb/021.jpg",
+   "width": 720,
+   "height": 720,
+   "title": "",
+   "caption": "",
+   "video": ""
+  },
+  {
+   "image": "/images/artwork/zentangle/022.jpg",
+   "thumb": "/images/artwork/zentangle/thumb/022.jpg",
+   "width": 720,
+   "height": 720,
+   "title": "",
+   "caption": "",
+   "video": ""
+  },
+  {
+   "image": "/images/artwork/zentangle/023.jpg",
+   "thumb": "/images/artwork/zentangle/thumb/023.jpg",
+   "width": 720,
+   "height": 720,
+   "title": "",
+   "caption": "",
+   "video": ""
+  },
+  {
+   "image": "/images/artwork/zentangle/024.jpg",
+   "thumb": "/images/artwork/zentangle/thumb/024.jpg",
+   "width": 720,
+   "height": 467,
+   "title": "",
+   "caption": "",
+   "video": ""
+  },
+  {
+   "image": "/images/artwork/zentangle/025.jpg",
+   "thumb": "/images/artwork/zentangle/thumb/025.jpg",
+   "width": 720,
+   "height": 720,
+   "title": "",
+   "caption": "",
+   "video": ""
+  },
+  {
+   "image": "/images/artwork/zentangle/026.jpg",
+   "thumb": "/images/artwork/zentangle/thumb/026.jpg",
+   "width": 720,
+   "height": 720,
+   "title": "",
+   "caption": "",
+   "video": ""
+  },
+  {
+   "image": "/images/artwork/zentangle/027.jpg",
+   "thumb": "/images/artwork/zentangle/thumb/027.jpg",
+   "width": 720,
+   "height": 720,
+   "title": "",
+   "caption": "",
+   "video": ""
+  },
+  {
+   "image": "/images/artwork/zentangle/028.jpg",
+   "thumb": "/images/artwork/zentangle/thumb/028.jpg",
+   "width": 720,
+   "height": 720,
+   "title": "",
+   "caption": "",
+   "video": ""
+  },
+  {
+   "image": "/images/artwork/zentangle/029.jpg",
+   "thumb": "/images/artwork/zentangle/thumb/029.jpg",
+   "width": 720,
+   "height": 720,
+   "title": "",
+   "caption": "",
+   "video": ""
+  },
+  {
+   "image": "/images/artwork/zentangle/030.jpg",
+   "thumb": "/images/artwork/zentangle/thumb/030.jpg",
+   "width": 720,
+   "height": 720,
+   "title": "",
+   "caption": "",
+   "video": ""
+  },
+  {
+   "image": "/images/artwork/zentangle/031.jpg",
+   "thumb": "/images/artwork/zentangle/thumb/031.jpg",
+   "width": 720,
+   "height": 720,
+   "title": "",
+   "caption": "",
+   "video": ""
+  },
+  {
+   "image": "/images/artwork/zentangle/032.jpg",
+   "thumb": "/images/artwork/zentangle/thumb/032.jpg",
+   "width": 720,
+   "height": 720,
+   "title": "",
+   "caption": "",
+   "video": ""
+  },
+  {
+   "image": "/images/artwork/zentangle/033.jpg",
+   "thumb": "/images/artwork/zentangle/thumb/033.jpg",
+   "width": 720,
+   "height": 720,
+   "title": "",
+   "caption": "",
+   "video": ""
+  },
+  {
+   "image": "/images/artwork/zentangle/034.jpg",
+   "thumb": "/images/artwork/zentangle/thumb/034.jpg",
+   "width": 720,
+   "height": 720,
+   "title": "",
+   "caption": "",
+   "video": ""
+  },
+  {
+   "image": "/images/artwork/zentangle/035.jpg",
+   "thumb": "/images/artwork/zentangle/thumb/035.jpg",
+   "width": 720,
+   "height": 720,
+   "title": "",
+   "caption": "",
+   "video": ""
+  },
+  {
+   "image": "/images/artwork/zentangle/036.jpg",
+   "thumb": "/images/artwork/zentangle/thumb/036.jpg",
+   "width": 720,
+   "height": 720,
+   "title": "",
+   "caption": "",
+   "video": ""
+  },
+  {
+   "image": "/images/artwork/zentangle/037.jpg",
+   "thumb": "/images/artwork/zentangle/thumb/037.jpg",
+   "width": 720,
+   "height": 720,
+   "title": "",
+   "caption": "",
+   "video": ""
+  },
+  {
+   "image": "/images/artwork/zentangle/038.jpg",
+   "thumb": "/images/artwork/zentangle/thumb/038.jpg",
+   "width": 720,
+   "height": 720,
+   "title": "",
+   "caption": "",
+   "video": ""
+  },
+  {
+   "image": "/images/artwork/zentangle/039.jpg",
+   "thumb": "/images/artwork/zentangle/thumb/039.jpg",
+   "width": 720,
+   "height": 720,
+   "title": "",
+   "caption": "",
+   "video": ""
+  },
+  {
+   "image": "/images/artwork/zentangle/040.jpg",
+   "thumb": "/images/artwork/zentangle/thumb/040.jpg",
+   "width": 720,
+   "height": 720,
+   "title": "",
+   "caption": "",
+   "video": ""
+  },
+  {
+   "image": "/images/artwork/zentangle/041.jpg",
+   "thumb": "/images/artwork/zentangle/thumb/041.jpg",
+   "width": 720,
+   "height": 720,
+   "title": "",
+   "caption": "",
+   "video": ""
+  },
+  {
+   "image": "/images/artwork/zentangle/042.jpg",
+   "thumb": "/images/artwork/zentangle/thumb/042.jpg",
+   "width": 720,
+   "height": 720,
+   "title": "",
+   "caption": "",
+   "video": ""
+  },
+  {
+   "image": "/images/artwork/zentangle/043.jpg",
+   "thumb": "/images/artwork/zentangle/thumb/043.jpg",
+   "width": 720,
+   "height": 720,
+   "title": "",
+   "caption": "",
+   "video": ""
+  },
+  {
+   "image": "/images/artwork/zentangle/044.jpg",
+   "thumb": "/images/artwork/zentangle/thumb/044.jpg",
+   "width": 720,
+   "height": 720,
+   "title": "",
+   "caption": "",
+   "video": ""
+  },
+  {
+   "image": "/images/artwork/zentangle/045.jpg",
+   "thumb": "/images/artwork/zentangle/thumb/045.jpg",
+   "width": 720,
+   "height": 720,
+   "title": "",
+   "caption": "",
+   "video": ""
+  },
+  {
+   "image": "/images/artwork/zentangle/046.jpg",
+   "thumb": "/images/artwork/zentangle/thumb/046.jpg",
+   "width": 720,
+   "height": 720,
+   "title": "",
+   "caption": "",
+   "video": ""
+  },
+  {
+   "image": "/images/artwork/zentangle/047.jpg",
+   "thumb": "/images/artwork/zentangle/thumb/047.jpg",
+   "width": 720,
+   "height": 720,
+   "title": "",
+   "caption": "",
+   "video": ""
+  },
+  {
+   "image": "/images/artwork/zentangle/048.jpg",
+   "thumb": "/images/artwork/zentangle/thumb/048.jpg",
+   "width": 720,
+   "height": 720,
+   "title": "",
+   "caption": "",
+   "video": ""
+  },
+  {
+   "image": "/images/artwork/zentangle/049.jpg",
+   "thumb": "/images/artwork/zentangle/thumb/049.jpg",
+   "width": 720,
+   "height": 720,
+   "title": "",
+   "caption": "",
+   "video": ""
+  },
+  {
+   "image": "/images/artwork/zentangle/050.jpg",
+   "thumb": "/images/artwork/zentangle/thumb/050.jpg",
+   "width": 720,
+   "height": 720,
+   "title": "",
+   "caption": "",
+   "video": ""
+  },
+  {
+   "image": "/images/artwork/zentangle/051.jpg",
+   "thumb": "/images/artwork/zentangle/thumb/051.jpg",
+   "width": 720,
+   "height": 720,
+   "title": "",
+   "caption": "",
+   "video": ""
+  },
+  {
+   "image": "/images/artwork/zentangle/052.jpg",
+   "thumb": "/images/artwork/zentangle/thumb/052.jpg",
+   "width": 720,
+   "height": 720,
+   "title": "",
+   "caption": "",
+   "video": ""
+  },
+  {
+   "image": "/images/artwork/zentangle/053.jpg",
+   "thumb": "/images/artwork/zentangle/thumb/053.jpg",
+   "width": 720,
+   "height": 720,
+   "title": "",
+   "caption": "",
+   "video": ""
+  },
+  {
+   "image": "/images/artwork/zentangle/054.jpg",
+   "thumb": "/images/artwork/zentangle/thumb/054.jpg",
+   "width": 720,
+   "height": 720,
+   "title": "",
+   "caption": "",
+   "video": ""
+  },
+  {
+   "image": "/images/artwork/zentangle/055.jpg",
+   "thumb": "/images/artwork/zentangle/thumb/055.jpg",
+   "width": 720,
+   "height": 720,
+   "title": "",
+   "caption": "",
+   "video": ""
+  },
+  {
+   "image": "/images/artwork/zentangle/056.jpg",
+   "thumb": "/images/artwork/zentangle/thumb/056.jpg",
+   "width": 720,
+   "height": 720,
+   "title": "",
+   "caption": "",
+   "video": ""
+  },
+  {
+   "image": "/images/artwork/zentangle/057.jpg",
+   "thumb": "/images/artwork/zentangle/thumb/057.jpg",
+   "width": 720,
+   "height": 720,
+   "title": "",
+   "caption": "",
+   "video": ""
+  },
+  {
+   "image": "/images/artwork/zentangle/058.jpg",
+   "thumb": "/images/artwork/zentangle/thumb/058.jpg",
+   "width": 720,
+   "height": 720,
+   "title": "",
+   "caption": "",
+   "video": ""
+  },
+  {
+   "image": "/images/artwork/zentangle/059.jpg",
+   "thumb": "/images/artwork/zentangle/thumb/059.jpg",
+   "width": 720,
+   "height": 720,
+   "title": "",
+   "caption": "",
+   "video": ""
+  },
+  {
+   "image": "/images/artwork/zentangle/060.jpg",
+   "thumb": "/images/artwork/zentangle/thumb/060.jpg",
+   "width": 720,
+   "height": 720,
+   "title": "",
+   "caption": "",
+   "video": ""
+  },
+  {
+   "image": "/images/artwork/zentangle/061.jpg",
+   "thumb": "/images/artwork/zentangle/thumb/061.jpg",
+   "width": 720,
+   "height": 720,
+   "title": "",
+   "caption": "",
+   "video": ""
+  },
+  {
+   "image": "/images/artwork/zentangle/062.jpg",
+   "thumb": "/images/artwork/zentangle/thumb/062.jpg",
+   "width": 720,
+   "height": 720,
+   "title": "",
+   "caption": "",
+   "video": ""
+  },
+  {
+   "image": "/images/artwork/zentangle/063.jpg",
+   "thumb": "/images/artwork/zentangle/thumb/063.jpg",
+   "width": 720,
+   "height": 720,
+   "title": "",
+   "caption": "",
+   "video": ""
+  },
+  {
+   "image": "/images/artwork/zentangle/064.jpg",
+   "thumb": "/images/artwork/zentangle/thumb/064.jpg",
+   "width": 720,
+   "height": 720,
+   "title": "",
+   "caption": "",
+   "video": ""
+  },
+  {
+   "image": "/images/artwork/zentangle/065.jpg",
+   "thumb": "/images/artwork/zentangle/thumb/065.jpg",
+   "width": 720,
+   "height": 720,
+   "title": "",
+   "caption": "",
+   "video": ""
+  },
+  {
+   "image": "/images/artwork/zentangle/066.jpg",
+   "thumb": "/images/artwork/zentangle/thumb/066.jpg",
+   "width": 720,
+   "height": 720,
+   "title": "",
+   "caption": "",
+   "video": ""
+  },
+  {
+   "image": "/images/artwork/zentangle/067.jpg",
+   "thumb": "/images/artwork/zentangle/thumb/067.jpg",
+   "width": 720,
+   "height": 720,
+   "title": "",
+   "caption": "",
+   "video": ""
+  },
+  {
+   "image": "/images/artwork/zentangle/068.jpg",
+   "thumb": "/images/artwork/zentangle/thumb/068.jpg",
+   "width": 720,
+   "height": 720,
+   "title": "",
+   "caption": "",
+   "video": ""
+  },
+  {
+   "image": "/images/artwork/zentangle/069.jpg",
+   "thumb": "/images/artwork/zentangle/thumb/069.jpg",
+   "width": 720,
+   "height": 720,
+   "title": "",
+   "caption": "",
+   "video": ""
+  },
+  {
+   "image": "/images/artwork/zentangle/070.jpg",
+   "thumb": "/images/artwork/zentangle/thumb/070.jpg",
+   "width": 720,
+   "height": 720,
+   "title": "Zentangle® Tile - Project pack 13 - Day 08 - Diva Dance - Arukas",
+   "caption": "",
+   "video": "https://youtu.be/TP4mp2SoIYs"
+  },
+  {
+   "image": "/images/artwork/zentangle/071.jpg",
+   "thumb": "/images/artwork/zentangle/thumb/071.jpg",
+   "width": 720,
+   "height": 720,
+   "title": "Zentangle® inspired art - Watercolor Butterfly over Mooka, Moonpie & Springkle",
+   "caption": "",
+   "video": "https://youtu.be/6eLnAQYWhCs"
+  },
+  {
+   "image": "/images/artwork/zentangle/072.jpg",
+   "thumb": "/images/artwork/zentangle/thumb/072.jpg",
+   "width": 720,
+   "height": 720,
+   "title": "Let's Tangle Together #7 - Draw with Nidhi Prakash CZT - Zentangle",
+   "caption": "",
+   "video": "https://youtu.be/5o3kPeJq5M8"
+  },
+  {
+   "image": "/images/artwork/zentangle/073.jpg",
+   "thumb": "/images/artwork/zentangle/thumb/073.jpg",
+   "width": 720,
+   "height": 720,
+   "title": "Let's Tangle Together #7 - Draw with Nidhi Prakash CZT - Zentangle",
+   "caption": "",
+   "video": "https://youtu.be/5o3kPeJq5M8"
+  },
+  {
+   "image": "/images/artwork/zentangle/074.jpg",
+   "thumb": "/images/artwork/zentangle/thumb/074.jpg",
+   "width": 720,
+   "height": 720,
+   "title": "Let's Tangle Together #8 - Mooka, Rain, Linked, Msst",
+   "caption": "",
+   "video": "https://youtu.be/DOBxNCsgJVA"
+  },
+  {
+   "image": "/images/artwork/zentangle/075.jpg",
+   "thumb": "/images/artwork/zentangle/thumb/075.jpg",
+   "width": 720,
+   "height": 720,
+   "title": "Let's Tangle Together #9 - Cubine, Mooka, Crescent Moon, Msst, Flux, Quandary & Ambler",
+   "caption": "",
+   "video": "https://youtu.be/YuaDFHUybJY"
+  },
+  {
+   "image": "/images/artwork/zentangle/076.jpg",
+   "thumb": "/images/artwork/zentangle/thumb/076.jpg",
+   "width": 720,
+   "height": 720,
+   "title": "Let's Tangle Together #10 - Palrevo, Inaflux, Beadlines, Arukas, Tipple",
+   "caption": "",
+   "video": "https://youtu.be/xV8A3ZoqxkE"
+  },
+  {
+   "image": "/images/artwork/zentangle/077.jpg",
+   "thumb": "/images/artwork/zentangle/thumb/077.jpg",
+   "width": 720,
+   "height": 720,
+   "title": "Let's Tangle Together #11 - Pach, Fracus, Fescu, Quabog & El-prado",
+   "caption": "",
+   "video": "https://youtu.be/j5kbUA3Owz0"
+  },
+  {
+   "image": "/images/artwork/zentangle/078.jpg",
+   "thumb": "/images/artwork/zentangle/thumb/078.jpg",
+   "width": 720,
+   "height": 720,
+   "title": "Let's Tangle Together #12 - Umble, Rixity, Zinger, Jetties, paradox, Amaze",
+   "caption": "",
+   "video": "https://youtu.be/8DMY4rT7sDY"
+  },
+  {
+   "image": "/images/artwork/zentangle/079.jpg",
+   "thumb": "/images/artwork/zentangle/thumb/079.jpg",
+   "width": 720,
+   "height": 720,
+   "title": "Let's Tangle Together #13 - Stella, Doodah, Printemp & Striping",
+   "caption": "",
+   "video": "https://youtu.be/F4PkbmvJ6o8"
+  },
+  {
+   "image": "/images/artwork/zentangle/080.jpg",
+   "thumb": "/images/artwork/zentangle/thumb/080.jpg",
+   "width": 720,
+   "height": 720,
+   "title": "Let's Tangle Together #14 - Drawings, Fandango, Marasu, Indy-Rella & Printemp",
+   "caption": "",
+   "video": "https://youtu.be/s1ei5rJrKmQ"
+  },
+  {
+   "image": "/images/artwork/zentangle/081.jpg",
+   "thumb": "/images/artwork/zentangle/thumb/081.jpg",
+   "width": 720,
+   "height": 720,
+   "title": "Zentangle® Tile - String Style #1 - Focus Tangles Hurry, Printemp, Knightsbridge - 'Double Hearts'",
+   "caption": "",
+   "video": "https://youtu.be/Br7DdSNENVo"
+  },
+  {
+   "image": "/images/artwork/zentangle/082.jpg",
+   "thumb": "/images/artwork/zentangle/thumb/082.jpg",
+   "width": 720,
+   "height": 720,
+   "title": "Zentangle® art - - String Style #2 - CZT - Focus Tangle 'FLUX' - Monotangle",
+   "caption": "",
+   "video": "https://youtu.be/gubNRPFp2sw"
+  },
+  {
+   "image": "/images/artwork/zentangle/083.jpg",
+   "thumb": "/images/artwork/zentangle/thumb/083.jpg",
+   "width": 720,
+   "height": 720,
+   "title": "Zentangle® art - String Style #3 - CZT - alphabet 'N'",
+   "caption": "",
+   "video": "https://youtu.be/3-XDJNTQO4E"
+  },
+  {
+   "image": "/images/artwork/zentangle/084.jpg",
+   "thumb": "/images/artwork/zentangle/thumb/084.jpg",
+   "width": 720,
+   "height": 720,
+   "title": "Zentangle® art - String Style #4 - CZT - Focus Tangle 'Ellish' - Monotangle",
+   "caption": "",
+   "video": "https://youtu.be/FJSo_8N0qjY"
+  },
+  {
+   "image": "/images/artwork/zentangle/085.jpg",
+   "thumb": "/images/artwork/zentangle/thumb/085.jpg",
+   "width": 720,
+   "height": 720,
+   "title": "Zentangle® art - String Style #5 - CZT - Tangles - Rain, Huggins, Tipple, Knightsbridge, Poke leaf",
+   "caption": "",
+   "video": "https://youtu.be/B6RgmnJKf8k"
+  },
+  {
+   "image": "/images/artwork/zentangle/086.jpg",
+   "thumb": "/images/artwork/zentangle/thumb/086.jpg",
+   "width": 720,
+   "height": 720,
+   "title": "Zentangle® art - - String Style #6 - CZT - Focus Tangle TIPPLE' - Monotangle",
+   "caption": "",
+   "video": "https://youtu.be/-mxO7OWUvZY"
+  }
+ ]
+}

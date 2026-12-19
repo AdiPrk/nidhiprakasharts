@@ -1,0 +1,138 @@
+media:
+  - name: blog
+    label: Blog pictures
+    input: static/uploads/blogs
+    output: /uploads/blogs
+    categories: [image]
+    rename: safe
+  - name: artwork
+    label: Artwork pictures
+    input: static/images/artwork
+    output: /images/artwork
+    categories: [image]
+    rename: safe
+
+content:
+  - name: blog
+    label: Blog posts
+    type: collection
+    path: content/blog
+    filename: "{year}-{month}-{day}-{primary}.html"
+    view:
+      fields: [title, date, draft]
+      primary: title
+      sort: [date, title]
+      search: [title]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: date
+        label: Date
+        type: date
+        required: true
+        options:
+          format: yyyy-MM-dd
+      - name: categories
+        label: Categories
+        type: select
+        options:
+          multiple: true
+          values: [Mandala, Zendala, Zentangle, Drawing skills, Graphite Art, Zen art, Sacred Geometry]
+      - name: image
+        label: Cover picture
+        description: Shown on the blog page and when the post is shared.
+        type: image
+        options:
+          media: blog
+      - name: excerpt
+        label: Short summary
+        description: One or two sentences for the blog page and Google. Leave empty to use the start of the post.
+        type: text
+      - name: draft
+        label: Draft (hide from the website)
+        type: boolean
+      - name: path
+        type: string
+        hidden: true
+      - name: redirect_from
+        type: string
+        list: true
+        hidden: true
+      - name: body
+        label: Post
+        type: rich-text
+        options:
+          format: html
+          media: blog
+
+  - name: gallery
+    label: Artwork galleries
+    type: collection
+    path: content/gallery
+    filename: "{primary}.json"
+    view:
+      fields: [title]
+      primary: title
+    fields:
+      - name: title
+        label: Category name
+        type: string
+        required: true
+      - name: description
+        label: Short description
+        description: Shown under the title and in Google.
+        type: text
+      - name: intro
+        label: Introduction paragraphs (optional)
+        type: text
+        list: true
+      - name: cover
+        label: Cover piece number
+        description: Which piece (1 = first) shows on the My Artwork page.
+        type: number
+      - name: items
+        label: Pieces
+        description: In the order they appear. New pieces get their thumbnail automatically.
+        type: object
+        list: true
+        fields:
+          - name: image
+            label: Picture
+            type: image
+            required: true
+            options:
+              media: artwork
+          - name: title
+            label: Title
+            type: string
+          - name: caption
+            label: Caption
+            type: text
+          - name: video
+            label: YouTube link (optional)
+            type: string
+          - name: thumb
+            type: string
+            hidden: true
+          - name: width
+            type: number
+            hidden: true
+          - name: height
+            type: number
+            hidden: true
+      - name: order
+        type: number
+        hidden: true
+      - name: redirect_from
+        type: string
+        list: true
+        hidden: true
+
+settings:
+  content:
+    merge: true
