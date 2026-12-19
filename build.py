@@ -19,6 +19,8 @@ OUT = os.path.join(ROOT, "site")
 SITE_URL = "https://www.nidhiprakasharts.com"
 DEFAULT_IMAGE = "/assets/images/nidhi-prakash-arts-logo.png"
 DOMAIN = "www.nidhiprakasharts.com"
+BASE = os.environ.get("BASE_PATH", "").strip("/")
+BASE = "/" + BASE if BASE else ""
 
 FORM_ENDPOINT = "https://api.web3forms.com/submit"
 FORM_ACCESS_KEY = ""
@@ -728,8 +730,9 @@ def build_extras():
 	</div>
 </section>""", in_sitemap=False)
     prefix_rules = [(old[:-1], new) for old, new in redirects + EXTRA_REDIRECTS if old.endswith("*")]
-    forward = ("<script>(function(){var r=" + json.dumps(prefix_rules) + ",p=location.pathname;"
-               "for(var i=0;i<r.length;i++)if(p.indexOf(r[i][0])===0){location.replace(r[i][1]);return}})()</script>")
+    forward = ("<script>(function(){var b=" + json.dumps(BASE) + ",r=" + json.dumps(prefix_rules) + ",p=location.pathname;"
+               "if(b&&p.indexOf(b)===0)p=p.slice(b.length);"
+               "for(var i=0;i<r.length;i++)if(p.indexOf(r[i][0])===0){location.replace(b+r[i][1]);return}})()</script>")
     render("/404.html", "Page not found | Nidhi Prakash Arts", "", head_extra=forward, in_sitemap=False, content="""<section class="np-404">
 	<div class="container">
 		<h1 class="heading-title-h2">This page has moved or no longer exists</h1>
@@ -764,6 +767,21 @@ def build_extras():
         f"User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}/sitemap.xml\n")
 
 
+def apply_base():
+    if not BASE:
+        return
+    for dirpath, _, files in os.walk(OUT):
+        for name in files:
+            if not name.endswith(".html"):
+                continue
+            path = os.path.join(dirpath, name)
+            t = open(path, encoding="utf-8").read()
+            t = re.sub(r"""(\s(?:href|src|action)=["'])/(?!/)""", lambda m: m.group(1) + BASE + "/", t)
+            t = re.sub(r'(http-equiv="refresh" content="0; url=)/(?!/)', lambda m: m.group(1) + BASE + "/", t)
+            t = re.sub(r'location\.replace\("/(?!/)', lambda m: 'location.replace("' + BASE + "/", t)
+            open(path, "w", encoding="utf-8", newline="\n").write(t)
+
+
 def build():
     if os.path.isdir(OUT):
         shutil.rmtree(OUT)
@@ -773,6 +791,7 @@ def build():
     posts = build_blog()
     build_galleries()
     build_extras()
+    apply_base()
     print(f"Built {len(written)} pages ({len(posts)} blog posts, {len(GALLERIES)} galleries) into site/")
 
 
