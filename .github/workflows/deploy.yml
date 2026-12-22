@@ -25,6 +25,14 @@ jobs:
       - run: pip install -r requirements.txt
       - uses: actions/configure-pages@v5
         id: pages
+      - name: Reuse picture work from earlier builds
+        uses: actions/cache@v4
+        with:
+          path: |
+            .photo-cache
+            .webp-cache
+          key: pictures-${{ hashFiles('static/**/*.png', 'static/**/*.jpg', 'static/**/*.jpeg') }}
+          restore-keys: pictures-
       - run: python build.py
       - name: Check links
         run: python tools/check_links.py site

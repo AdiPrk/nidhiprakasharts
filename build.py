@@ -191,7 +191,7 @@ written, redirects, sitemap = set(), [], []
 lastmod = {}  # page path -> date, for the sitemap (only posts have a real date)
 ASSET_VERSION = hashlib.sha1(b"".join(
     open(os.path.join(ROOT, "static", "assets", p), "rb").read()
-    for p in ("css/bootstrap.min.css", "css/site.css", "css/styles.css", "css/slick-theme.min.css", "js/site.js"))).hexdigest()[:8]
+    for p in ("css/bootstrap.min.css", "css/site.css", "css/styles.css", "js/site.js"))).hexdigest()[:8]
 
 
 def section_of(path):
@@ -661,6 +661,79 @@ def shrink_large_photos():
         print(f"{count} large photos made lighter")
 
 
+WEBP_CACHE = os.path.join(ROOT, ".webp-cache")
+
+
+def webp_for_pngs():
+    """Give each PNG picture in the pages a lossless WebP copy: the same pixels, usually about a
+    third smaller. Pages get a <picture>, so a browser without WebP still loads the PNG."""
+    if Image is None:
+        return
+    try:
+        from PIL import features
+        if not features.check("webp"):
+            return
+    except ImportError:
+        return
+    os.makedirs(WEBP_CACHE, exist_ok=True)
+    made, used = {}, set()
+
+    def webp(src):
+        if src in made:
+            return made[src]
+        made[src] = None
+        path = site_file(src)
+        if not os.path.isfile(path):
+            return None
+        data = open(path, "rb").read()
+        key = hashlib.sha1(data + b"|webp-lossless-v1").hexdigest()
+        cached, skip = os.path.join(WEBP_CACHE, key + ".webp"), os.path.join(WEBP_CACHE, key + ".none")
+        used.update((os.path.basename(cached), os.path.basename(skip)))
+        if not os.path.exists(cached) and not os.path.exists(skip):
+            try:
+                with Image.open(path) as im:
+                    im.load()
+                    if im.mode not in ("RGB", "RGBA"):
+                        im = im.convert("RGBA" if "transparency" in im.info or im.mode in ("LA", "PA") else "RGB")
+                    im.save(cached, "WEBP", lossless=True, quality=100, method=6, exact=True)
+                if os.path.getsize(cached) > len(data) * 0.9:
+                    os.remove(cached)
+                    open(skip, "w").close()
+            except OSError as e:
+                print(f"Note: couldn't make a WebP copy of {src}: {e}")
+                return None
+        if not os.path.exists(cached):
+            return None
+        out = src[:-4] + ".webp"
+        shutil.copyfile(cached, site_file(out))
+        made[src] = out
+        return out
+
+    def picture(m):
+        tag = m.group(0)
+        w = webp(m.group(1))
+        return f'<picture><source srcset="{w}" type="image/webp">{tag}</picture>' if w else tag
+
+    saved = 0
+    for dirpath, _, files in os.walk(OUT):
+        for name in files:
+            if not name.endswith(".html"):
+                continue
+            path = os.path.join(dirpath, name)
+            t = open(path, encoding="utf-8").read()
+            new = re.sub(r'<img\b[^>]*?\ssrc="(/[^"?#]+\.png)"[^>]*>', picture, t)
+            if new != t:
+                open(path, "w", encoding="utf-8", newline="\n").write(new)
+    for src, out in made.items():
+        if out:
+            saved += os.path.getsize(site_file(src)) - os.path.getsize(site_file(out))
+    for name in os.listdir(WEBP_CACHE):
+        if name not in used:
+            os.remove(os.path.join(WEBP_CACHE, name))
+    if saved:
+        print(f"{sum(1 for o in made.values() if o)} PNG pictures also served as WebP, {saved // 1024} KB lighter")
+
+
 def thumb_for(item):
     image = item["image"]
     thumb = item.get("thumb") or ""
@@ -742,7 +815,7 @@ def build_galleries():
 		</div>
 		{tabs(g["slug"])}
 		{f'<div class="np-prose mb-5">{intro}</div>' if intro else ""}
-		<div class="np-gallery">
+		<div class="np-gallery np-masonry">
 {chr(10).join(figs)}
 		</div>
 		{learn_line(g["slug"])}
@@ -865,7 +938,7 @@ def apply_base():
                 continue
             path = os.path.join(dirpath, name)
             t = open(path, encoding="utf-8").read()
-            t = re.sub(r"""(\s(?:href|src|action)=["'])/(?!/)""", lambda m: m.group(1) + BASE + "/", t)
+            t = re.sub(r"""(\s(?:href|src|srcset|action)=["'])/(?!/)""", lambda m: m.group(1) + BASE + "/", t)
             t = re.sub(r'(http-equiv="refresh" content="0; url=)/(?!/)', lambda m: m.group(1) + BASE + "/", t)
             t = re.sub(r'location\.replace\("/(?!/)', lambda m: 'location.replace("' + BASE + "/", t)
             open(path, "w", encoding="utf-8", newline="\n").write(t)
@@ -880,6 +953,7 @@ def build():
     posts = build_blog()
     build_galleries()
     build_extras()
+    webp_for_pngs()
     apply_base()
     print(f"Built {len(written)} pages ({len(posts)} blog posts, {len(GALLERIES)} galleries) into site/")
 

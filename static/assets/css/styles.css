@@ -231,97 +231,9 @@
 
 }
 
-.dropend .dropdown-toggle::after{
-
-    border: 0;
-
-}
-
-.slider.slider-instgram .slick-prev:before {
-
-    left: -12px;
-
-}
-
-.slider.slider-instgram .slick-next:before {
-
-    right: 17px;
-
-}
-
-.slider-for .slick-next {
-
-    right: 0px;
-
-}
-
-.slider-for  .slick-prev {
-
-    left: 0;
-
-}
-
-.slider .slick-next:before {
-
-    content: '';
-
-    background-image: url(../images/icons/right-arrow.svg);
-
-    z-index: 9999;
-
-    position: absolute;
-
-    right: 8px;
-
-    width: 35px;
-
-    height: 10px;
-
-    background-repeat: no-repeat;
-
-    background-size: cover;
-
-}
-
-.slider .slick-prev:before {
-
-    content: '';
-
-    background-image: url(../images/icons/left-arrow.svg);
-
-    z-index: 9999;
-
-    position: absolute;
-
-    left: 8px;
-
-    width: 35px;
-
-    height: 10px;
-
-    background-repeat: no-repeat;
-
-    background-size: cover;
-
-}
-
 .slider-for {
 
     padding: 0px 49px;
-
-}
-
-.slider-for .slick-slide img{
-
-    margin: 0px;
-
-	display:inline-block!important;
-
-}
-
-.slider.slider-for .slick-slide{
-
-    text-align:center;
 
 }
 
@@ -441,24 +353,6 @@
 
 }
 
-.media-box-gallery {
-
-    display: flex;
-
-    justify-content: end;
-
-}
-
-.media-box-gallery-1 {
-
-    display: flex;
-
-    justify-content: flex-start;
-
-    position: relative;
-
-}
-
 .book-a-free h2{
 
     color: #293472;
@@ -482,38 +376,6 @@
     max-width: 800px;
 
     margin: auto;
-
-}
-
-.media-box-gallery-img {
-
-    position: absolute;
-
-    bottom: -175px;
-
-    left: -75px;
-
-}
-
-.media-box-gallery-img::after {
-
-	background-image: url(../images/media/bg1.png);
-
-    background-repeat: no-repeat;
-
-    position: absolute;
-
-    content: "";
-
-    width: 263px;
-
-    height: 30px;
-
-    bottom: -29px;
-
-    left: auto;
-
-    right: 0;
 
 }
 
@@ -687,16 +549,6 @@ a.book-a-free-button:hover {
 
 }
 
-.media-box-gallery-1 img{
-
-    /* position: absolute;
-
-    bottom: -175px;
-
-    left: -56px; */
-
-}
-
 .friendly-art-classes-section{
 
     position: relative;
@@ -704,122 +556,6 @@ a.book-a-free-button:hover {
     padding: 50px 0px 50px;
 
 	background: #F9F2E6;
-
-}
-
-.col-lg-6.col-md-6.col-sm-12.nidhi-prakesh-padding-left-40 h5, .col-lg-6.col-md-6.col-sm-12.nidhi-prakesh-padding-left-40 p.h5 {
-
-    color: #000;
-
-    text-align: left;
-
-    font-family: Lexend Deca;
-
-    font-size: 18px;
-
-    font-style: normal;
-
-    font-weight: 500;
-
-    line-height: 21.6px;
-
-    letter-spacing: 1.2px;
-
-    text-transform: uppercase;
-
-    margin: 10px 0px 20px;
-
-}
-
-section.skill-based-art-section p.paragraph-write{
-
-	color: #19191A;
-
-	font-family: Lexend Deca;
-
-	font-size: 15px;
-
-	font-style: normal;
-
-	font-weight: 300;
-
-	line-height: 20px; /* 133.333% */
-
-	letter-spacing: 0.26px;
-
-	margin-bottom: 15px;
-
-}
-
-.skill-based-classes-list ul {
-
-    margin-bottom: 15px;
-
-}
-
-section.skill-based-art-section ul li{
-
-	color: #19191A;
-
-	font-family: Lexend Deca;
-
-	font-size: 15px;
-
-	font-style: normal;
-
-	font-weight: 300;
-
-	line-height: 26px;
-
-	letter-spacing: 0.26px;
-
-}
-
-section.skill-based-art-section h6, section.skill-based-art-section h2.h6{
-
-	color: #19191A;
-
-	font-family: Lexend Deca;
-
-	font-size: 15px;
-
-	font-style: normal;
-
-	font-weight: 600;
-
-	line-height: 20px; /* 133.333% */
-
-	letter-spacing: 0.26px;
-
-}
-
-section.skill-based-art-section .nidhi-prakesh-img-box::before{
-
-	background-image: url(../images/skill-based-art/nidhi-prakash-bg1.png);
-
-    background-repeat: no-repeat;
-
-    background-size: auto;
-
-    background-position: right top;
-
-    /* background-color: #ffffff; */
-
-    position: absolute;
-
-    content: "";
-
-    width: 111px;
-
-    height: 207px;
-
-    left: 371px;
-
-    top: -48px;
-
-    z-index: 1;
-
-    right: auto;
 
 }
 
@@ -842,158 +578,6 @@ section.skill-based-art-section .nidhi-prakesh-img-box::before{
 	letter-spacing: 1.2px;
 
 	text-transform: uppercase;
-
-}
-
-section.skill-based-art-section .nidhi-prakesh-img-box{
-
-	position:relative;
-
-}
-
-section.skill-based-art-section .nidhi-prakesh-img-box::after{
-
-	background-image: url(../images/skill-based-art/nidhi-prakash-bg.png);
-
-    background-repeat: no-repeat;
-
-    background-size: auto;
-
-    background-position: right bottom;
-
-    background-color: #ffffff;
-
-    position: absolute;
-
-    content: "";
-
-    width: 356px;
-
-    height: 43px;
-
-    left: 125px;
-
-    bottom: -42px;
-
-    z-index: -1;
-
-    right: auto;
-
-}
-
-.slider.slider-skill-based.slick-initialized.slick-slider {
-
-    margin-bottom: 0;
-
-}
-
-section.skill-based-art-section .nidhi-prakesh-padding-left-40{
-
-	padding-left:40px;
-
-	padding-bottom: 76px;
-
-}
-
-.slider-skill-based-section {
-
-    border-top: 5px solid #293472;
-
-    border-bottom: 5px solid #293472;
-
-    padding: 50px 0px;
-
-    width: 1560px;
-
-    max-width: 100%;
-
-    margin: auto;
-
-}
-
-.slider.slider-instgram.slick-initialized.slick-slider .slick-next {
-
-    right: -51px;
-
-}
-
-.slider.slider-skill-based.slick-initialized.slick-slider .slick-slide img {
-
-    display: block;
-
-}
-
-.slider.slider-skill-based.slick-initialized.slick-slider .slick-next {
-
-    right: -50px;
-
-}
-
-.slider.slider-skill-based.slick-initialized.slick-slider .slick-prev {
-
-    left: -55px;
-
-}
-
-.slider.slider-skill-based.slick-initialized.slick-slider .slick-slide {
-
-    display: block;
-
-    /* margin: 0 15px 0 0; */
-
-	text-align: center;
-
-}
-
-section.skill-based-art-section .nidhi-prakesh-padding-left-40 img{
-
-	z-index: 2;
-
-    position: relative;
-
-}
-
-section.skill-based-art-section .book-now-btns {
-
-    max-width: 100%;
-
-	flex-wrap: wrap;
-
-}
-
-section.skill-based-art-section {
-
-	position: relative;
-
-    padding: 100px 0px 50px 0px;
-
-	border-top: 1px solid #F9F2E6;
-
-}
-
-section.skill-based-art-section::before {
-
-	position: absolute;
-
-    background-image: url(../images/skill-based-art/inner-bg.jpg);
-
-    background-repeat: no-repeat;
-
-    background-position: left top;
-
-    background-color: #ffffff;
-
-    background-size: cover;
-
-	content:"";
-
-	height:1075px;
-
-	width:960px;
-
-	top:0px;
-
-	z-index:-1;
 
 }
 
@@ -1066,26 +650,6 @@ h2.zentangle-inspired-heading{
 	font-weight: 400;
 
 	line-height: 80px; /* 114.286% */
-
-	text-transform: capitalize;
-
-	margin-bottom:25px;
-
-}
-
-h2.skill-based-heading{
-
-	color: #293472;
-
-	font-family: Nelphim ;
-
-	font-size: 70px;
-
-	font-style: normal;
-
-	font-weight: 400;
-
-	line-height: 80px; 
 
 	text-transform: capitalize;
 
@@ -1279,82 +843,6 @@ h2.skill-based-heading{
 
 }
 
-.slider.slider-testimonial.slick-initialized.slick-slider {
-
-    overflow: hidden;
-
-    position: unset;
-
-}
-
-.slider.slider-testimonial .slick-prev {
-
-    left: 140px;
-
-    top: 260px;
-
-}
-
-.slider.slider-testimonial .slick-next {
-
-    left: 230px;
-
-    top: 260px;
-
-}
-
-.slider.slider-testimonial .slick-track {
-
-    display: flex;
-
-    align-items: flex-start;
-
-    gap: 40px;
-
-}
-
-.slider.slider-gallery.slick-initialized.slick-slider {
-
-    overflow: hidden;
-
-    position: unset;
-
-	margin-bottom:0px;
-
-}
-
-.slider.slider-gallery .slick-prev {
-
-    left: 140px;
-
-    top: 320px;
-
-}
-
-.slider.slider-gallery .slick-next {
-
-    left: 230px;
-
-    top: 320px;
-
-}
-
-.slider.slider-gallery .slick-track {
-
-    display: flex;
-
-    align-items: flex-start;
-
-    gap: 30px;
-
-}
-
-.slider.slider-gallery .slick-track img{
-
-   /*  width:100%; */
-
-}
-
 .testimonial-heading-width h2.heading-title-h2 {
 
     width: 234px;
@@ -1466,22 +954,6 @@ h2.skill-based-heading{
 .friendly-art-classes-section .title-heading-section h2 {
 
     margin-bottom: 40px;
-
-}
-
-.slider.slider-instgram.slick-initialized.slick-slider {
-
-    margin-top: 10px;
-
-    margin-bottom: 0px;
-
-}
-
-.slider.slider-instgram.slick-initialized.slick-slider .img-fluid {
-
-    max-width: 96%;
-
-    height: auto;
 
 }
 
@@ -1969,22 +1441,6 @@ box-shadow: 0px 2px 2px 0px rgba(0, 0, 0, 0.05);
 
 }
 
- @media screen and (max-width: 1920px) {
-
-	 .slider-for .slick-slide img{
-
-		padding: 0 20px 0px 0px;
-
-	}
-
-	 .slider.slider-gallery .slick-track img{
-
-	  /*  width:100%; */
-
-	}
-
- }
-
 @media screen and (max-width: 1200px) {
 
 	 a.know-more-btn {
@@ -2007,48 +1463,6 @@ box-shadow: 0px 2px 2px 0px rgba(0, 0, 0, 0.05);
 
 	}
 
-section.skill-based-art-section::before {
-
-		width: 50%;
-
-	}
-
-	 .slider.slider-instgram.slick-initialized.slick-slider .slick-next {
-
-		right: -57px;
-
-	}
-
-	 .slider.slider-skill-based.slick-initialized.slick-slider .slick-next {
-
-		right: 17px;
-
-		top: -26px;
-
-		left: auto;
-
-	}
-
-	 .slider.slider-skill-based.slick-initialized.slick-slider .slick-prev {
-
-		left: auto;
-
-		top: -27px;
-
-		right: 100px;
-
-	}
-
-	 .slider-skill-based-section {
-
-		padding: 50px 20px;
-
-		width: 100%;
-
-		max-width: 100%;
-
-	}
-
 .testimonial-section {
 
 		padding: 60px 20px 40px 20px;
@@ -2065,13 +1479,7 @@ section.skill-based-art-section::before {
 
 	}
 
-.slider.slider-instgram.slick-initialized.slick-slider {
-
-		margin-top: 20px;
-
-	}
-
-	 .testimonial-section {
+.testimonial-section {
 
 		padding: 60px 20px 40px 20px;
 
@@ -2123,13 +1531,7 @@ section.testimonial-section::after {
 
 	}
 
-	.slider.slider-testimonial .slick-track {
-
-		gap: 0;
-
-	}
-
-	.padding-right-82 {
+.padding-right-82 {
 
 		padding-right: 0;
 
@@ -2138,42 +1540,6 @@ section.testimonial-section::after {
 	.slider-for {
 
 		padding: 0px 0px;
-
-	}
-
-	.slider-for .slick-next {
-
-		right: 0px;
-
-		top: unset;
-
-		z-index: 9;
-
-		left: auto;
-
-		bottom: -30px;
-
-	}
-
-	.slider-for .slick-prev {
-
-		right: 70px;
-
-		top: unset;
-
-		z-index: 9;
-
-		left: auto;
-
-		bottom: -30px;
-
-	}
-
-	 .slider.slider-for .slick-slide img {
-
-		display: block;
-
-		width: 100%;
 
 	}
 
@@ -2353,23 +1719,7 @@ section.testimonial-section::after {
 
 	}
 
-.slick-slide .testimonial-profile-detail img {
-
-		display: block;
-
-		width: auto;
-
-	}
-
-	.slick-slide img {
-
-		display: block;
-
-		width: 100%;
-
-	}
-
- }
+}
 
  @media screen and (min-device-width: 320px) and (max-device-width: 480px) { 
 
@@ -2387,59 +1737,7 @@ section.zentangle-inspired-section::before {
 
 }
 
-    section.skill-based-art-section::before {
-
-		width: 100%!important;
-
-		height: 51%;
-
-	}
-
-	section.skill-based-art-section .nidhi-prakesh-padding-left-40 img {
-
-		width:100%;
-
-	}
-
-	section.skill-based-art-section .nidhi-prakesh-img-box::after {
-
-		background-color: #ffffff;
-
-		width: 100%;
-
-		left: 3%;
-
-	}
-
-	section.skill-based-art-section .nidhi-prakesh-img-box::before {
-
-		background-color: #ffffff00;
-
-		width: 100%;
-
-		left: 3%;
-
-	}
-
-	section.skill-based-art-section .nidhi-prakesh-img-box {
-
-		position: relative;
-
-		margin-top: 60px;
-
-	}
-
-	h2.skill-based-heading {
-
-		font-size: 40px;
-
-		line-height: 49px;
-
-		margin-bottom: 10px;
-
-	}
-
-	.class-in-progress {
+.class-in-progress {
 
 		padding: 20px 0px 30px 0px;
 
@@ -2467,15 +1765,7 @@ section.zentangle-inspired-section::before {
 
 	 }
 
-section.skill-based-art-section::before {
-
-		width: 100%!important;
-
-		height: 45%;
-
-	}
-
-	section.zentangle-inspired-section::before {
+section.zentangle-inspired-section::before {
 
 		width: 100%!important;
 
@@ -2499,12 +1789,6 @@ section.skill-based-art-section::before {
 
 	}
 
-	 .slider-for .slick-slide img{
-
-		padding: 0px 10px 0px 0px;
-
-	}
-
 section.contact-me-section {
 
     padding: 20px 0px 0px 0px;
@@ -2513,31 +1797,7 @@ section.contact-me-section {
 
 }
 
-.media-box-gallery-img {
-
-		position: absolute;
-
-		bottom: -275px;
-
-		left: 0;
-
-	}
-
-	section.zentangle-inspired-section {
-
-		padding: 20px 0px 20px 0px;
-
-	}
-
-	section.skill-based-art-section .nidhi-prakesh-padding-left-40 {
-
-		padding-left: 20px;
-
-		padding-bottom: 20px;
-
-	}
-
-	section.skill-based-art-section {
+section.zentangle-inspired-section {
 
 		padding: 20px 0px 20px 0px;
 
@@ -2549,39 +1809,9 @@ section.contact-me-section {
 
 	}
 
-	.slider.slider-gallery .slick-track {
-
-		gap: 0px;
-
-	}
-
 .slider.slider-instgram {
 
 		margin-top: 20px;
-
-	}
-
-	.slider-instgram button.slick-next {
-
-		right: 0px!important;
-
-		top: unset;
-
-		left: auto;
-
-		bottom: -42px;
-
-	}
-
-	.slider-instgram button.slick-prev {
-
-		right: 60px;
-
-		top: unset;
-
-		left: auto;
-
-		bottom: -42px;
 
 	}
 
@@ -2673,50 +1903,6 @@ section.contact-me-section {
 
     }   
 
-.slider.slider-gallery .slick-next {
-
-        bottom: unset;
-
-		left: auto;
-
-		top: 30px;
-
-		right: 10px;
-
-	}
-
-    .slider.slider-gallery .slick-prev {
-
-        bottom: unset;
-
-		left: auto;
-
-		top: 30px;
-
-		right: 90px;
-
-    }   
-
-	.slider.slider-testimonial .slick-next {
-
-		bottom: 30px;
-
-		left: 90px;
-
-		top: unset;
-
-	}   
-
-	.slider.slider-testimonial .slick-prev {
-
-		bottom: 31px;
-
-		left: 18px;
-
-		top: unset;
-
-	}
-
 }
 
 @media (max-width: 767px) {
@@ -2738,15 +1924,7 @@ section.contact-me-section {
 
   }
 
-  .dropend .dropdown-toggle {
-
-    color: salmon!important;
-
-    margin-left: 1em;
-
-  }
-
-  .dropdown-item:hover {
+.dropdown-item:hover {
 
     /* background-color: lightsalmon; */
     background-color: #e7e7e7;
@@ -2773,27 +1951,7 @@ section.contact-me-section {
 
   }
 
-  @media screen and (min-width: 769px) {
-
-    .dropend:hover > .dropdown-menu {
-
-      position: absolute;
-
-      top: 0;
-
-      left: 100%;
-
-    }
-
-    .dropend .dropdown-toggle {
-
-      margin-left: 0.5em;
-
-    }
-
-  }
-
-  @media screen and (min-width: 992px) {
+@media screen and (min-width: 992px) {
 
       .navbar-dark .navbar-brand {
 
@@ -2852,30 +2010,6 @@ section.contact-me-section {
 	  font-size:18px;
 
   }
-
-.slider.slider-instgram .slick-slide img {
-
-    display: inline-block;
-
-}
-
-.slider.slider-instgram .slick-slide {
-
-    text-align: center;
-
-}
-
-.slider.slider-testimonial.slick-initialized.slick-slider {
-
-	margin-bottom:0px;
-
-}
-
-.slider.slider-testimonial.slick-initialized.slick-slider .slick-slide {
-
-    height: auto;
-
-}
 
 .testimonial-profile-detail img.img-fluid {
 
@@ -3349,12 +2483,6 @@ line-height: normal;
 
 /*Media Queries Started from here*/
 
-@media(max-width:1225px){
-
-.slider.slider-instgram.slick-initialized.slick-slider .slick-next{right:-54px;}
-
-}
-
 @media(max-width:1199px){
 
 .about-me-section h2.zentangle-inspired-heading, h2.zentangle-inspired-heading{font-size:60px; line-height:70px; margin-top:18px;}
@@ -3385,34 +2513,6 @@ section.zentangle-inspired-section .np-heading-slogan{font-size:20px; line-heigh
 
 }
 
-.slider.slider-instgram.slick-initialized.slick-slider .slick-next{
-
-    right: 0px;
-
-    width: 35px;
-
-}
-
-.slider.slider-instgram.slick-initialized.slick-slider .slick-prev {
-
-    left: 0;
-
-    width: 35px;
-
-}
-
-.slider.slider-instgram .slick-next:before {
-
-    right: -35px;
-
-}
-
-.slider.slider-instgram .slick-prev:before {
-
-    left: -35px;
-
-}
-
 .book-now-btns{flex-wrap:wrap;}
 
 }
@@ -3432,18 +2532,6 @@ section.zentangle-inspired-section .np-heading-slogan{font-size:20px; line-heigh
 .zentangle-inspired-section .nidhi-prakesh-img-box {
 
     padding-bottom: 40px;
-
-}
-
-.slider.slider-instgram .slick-prev:before {
-
-    left: 0px;
-
-}
-
-.slider.slider-instgram .slick-next:before {
-
-    right: 0;
 
 }
 
@@ -3497,35 +2585,7 @@ h2.zentangle-inspired-heading, .my-blogs-list-section .row:first-child .col-md-4
     font-weight: 500;
 }
 
-.modal.show{
-	display: flex!important;
-    align-items: center;
-    justify-content: center;
-}
-.modal-backdrop {
-    background-color: #EEEEEE;
-}
-.modal-backdrop.show {
-    opacity: 1;
-}
-
 /* Fix missing slick font icons — use unicode arrows instead */
-.slick-prev:before {
-    font-family: sans-serif !important;
-    content: '\2039' !important;
-    font-size: 28px !important;
-    font-weight: bold;
-    color: #333 !important;
-    opacity: 0.85 !important;
-}
-.slick-next:before {
-    font-family: sans-serif !important;
-    content: '\203A' !important;
-    font-size: 28px !important;
-    font-weight: bold;
-    color: #333 !important;
-    opacity: 0.85 !important;
-}
 
 /* Top header announcement bar — replaces misused H1 */
 
@@ -3533,8 +2593,3 @@ h2.zentangle-inspired-heading, .my-blogs-list-section .row:first-child .col-md-4
 
 /* Pricing notes box on small screens */
 
-.slick-prev:before,
-.slick-next:before {
-    content: "" !important;    
-    font-size: 0;
-}

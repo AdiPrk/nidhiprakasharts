@@ -3,3 +3,4 @@ nparts-forward/
 _source/
 __pycache__/
 .photo-cache/
+.webp-cache/
