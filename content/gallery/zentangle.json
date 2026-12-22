@@ -1,7 +1,7 @@
 {
  "title": "Zentangle",
  "order": 1,
- "description": "Zentangle® tiles, Zendala tiles and Zentangle-inspired art (ZIA), many with a step-by-step video on YouTube.",
+ "description": "Zentangle® tiles, Zendala tiles and Zentangle-inspired art (ZIA), some with a step-by-step video on YouTube.",
  "intro": [],
  "redirect_from": [
   "/zentangle-inspired-artwork"
@@ -49,7 +49,7 @@
    "width": 720,
    "height": 720,
    "title": "ZIA (6\" Square) - 'FATHER'S DAY 01'",
-   "caption": "Tangles Used - Toodles, Father Celtic Knot,",
+   "caption": "Tangles Used - Toodles, Father Celtic Knot",
    "video": ""
   },
   {
@@ -58,7 +58,7 @@
    "width": 720,
    "height": 720,
    "title": "Zentangle® Tile (3.5\" Square) - 'ENHANCE 02'",
-   "caption": "Tangles Used -Printemp",
+   "caption": "Tangles Used - Printemp",
    "video": ""
   },
   {
@@ -121,7 +121,7 @@
    "width": 720,
    "height": 720,
    "title": "Zentangle® Tile (3.5\" Square) - 'BOUQUET'",
-   "caption": "Tangles Used - Diva Dance, Sand Swirl , Tagh, Trinity, Fescu",
+   "caption": "Tangles Used - Diva Dance, Sand Swirl, Tagh, Trinity, Fescu",
    "video": ""
   },
   {
@@ -138,8 +138,8 @@
    "thumb": "/images/artwork/zentangle/thumb/015.jpg",
    "width": 720,
    "height": 720,
-   "title": "ZIA(6\" Square) - 'CHIMES'",
-   "caption": "Tangles Used - Zen Gem, Striping, Festune,",
+   "title": "ZIA (6\" Square) - 'CHIMES'",
+   "caption": "Tangles Used - Zen Gem, Striping, Festune",
    "video": ""
   },
   {
@@ -147,7 +147,7 @@
    "thumb": "/images/artwork/zentangle/thumb/016.jpg",
    "width": 720,
    "height": 720,
-   "title": "ZIA(6\" Square) - 'Mom #1'",
+   "title": "ZIA (6\" Square) - 'Mom #1'",
    "caption": "Tangles Used - Onamoto, Tipple, Fescu, Beadlines, Flux",
    "video": ""
   },
@@ -156,7 +156,7 @@
    "thumb": "/images/artwork/zentangle/thumb/017.jpg",
    "width": 720,
    "height": 720,
-   "title": "ZIA(6\" Square) - 'Jewel Fun'",
+   "title": "ZIA (6\" Square) - 'Jewel Fun'",
    "caption": "Tangles Used - Mooka, Springkle, Pokeroot, Tipple, Bubbles, Fescu",
    "video": ""
   },
@@ -165,7 +165,7 @@
    "thumb": "/images/artwork/zentangle/thumb/018.jpg",
    "width": 720,
    "height": 720,
-   "title": "ZIA(6\" Square) - 'Mystic Shell'",
+   "title": "ZIA (6\" Square) - 'Mystic Shell'",
    "caption": "Tangles Used - Tipple",
    "video": ""
   },
@@ -174,8 +174,8 @@
    "thumb": "/images/artwork/zentangle/thumb/019.jpg",
    "width": 720,
    "height": 398,
-   "title": "ZIA(Phi Tile) - 'Wavy Shell'",
-   "caption": "Tangles Used - Onamoto,Scena",
+   "title": "ZIA (Phi Tile) - 'Wavy Shell'",
+   "caption": "Tangles Used - Onamoto, Scena",
    "video": ""
   },
   {
@@ -210,15 +210,6 @@
    "thumb": "/images/artwork/zentangle/thumb/023.jpg",
    "width": 720,
    "height": 720,
-   "title": "",
-   "caption": "",
-   "video": ""
-  },
-  {
-   "image": "/images/artwork/zentangle/024.jpg",
-   "thumb": "/images/artwork/zentangle/thumb/024.jpg",
-   "width": 720,
-   "height": 467,
    "title": "",
    "caption": "",
    "video": ""
@@ -651,7 +642,7 @@
    "thumb": "/images/artwork/zentangle/thumb/072.jpg",
    "width": 720,
    "height": 720,
-   "title": "Let's Tangle Together #7 - Draw with Nidhi Prakash CZT - Zentangle",
+   "title": "Let's Tangle Together #7 - Draw with Nidhi Prakash CZT - Zentangle (black and white)",
    "caption": "",
    "video": "https://youtu.be/5o3kPeJq5M8"
   },
@@ -660,7 +651,7 @@
    "thumb": "/images/artwork/zentangle/thumb/073.jpg",
    "width": 720,
    "height": 720,
-   "title": "Let's Tangle Together #7 - Draw with Nidhi Prakash CZT - Zentangle",
+   "title": "Let's Tangle Together #7 - Draw with Nidhi Prakash CZT - Zentangle (colored)",
    "caption": "",
    "video": "https://youtu.be/5o3kPeJq5M8"
   },
@@ -705,7 +696,7 @@
    "thumb": "/images/artwork/zentangle/thumb/078.jpg",
    "width": 720,
    "height": 720,
-   "title": "Let's Tangle Together #12 - Umble, Rixity, Zinger, Jetties, paradox, Amaze",
+   "title": "Let's Tangle Together #12 - Umble, Rixity, Zinger, Jetties, Paradox, Amaze",
    "caption": "",
    "video": "https://youtu.be/8DMY4rT7sDY"
   },
@@ -741,7 +732,7 @@
    "thumb": "/images/artwork/zentangle/thumb/082.jpg",
    "width": 720,
    "height": 720,
-   "title": "Zentangle® art - - String Style #2 - CZT - Focus Tangle 'FLUX' - Monotangle",
+   "title": "Zentangle® art - String Style #2 - CZT - Focus Tangle 'FLUX' - Monotangle",
    "caption": "",
    "video": "https://youtu.be/gubNRPFp2sw"
   },
@@ -768,7 +759,7 @@
    "thumb": "/images/artwork/zentangle/thumb/085.jpg",
    "width": 720,
    "height": 720,
-   "title": "Zentangle® art - String Style #5 - CZT - Tangles - Rain, Huggins, Tipple, Knightsbridge, Poke leaf",
+   "title": "Zentangle® art - String Style #5 - CZT - Tangles - Rain, Huggins, Tipple, Knightsbridge, Pokeleaf",
    "caption": "",
    "video": "https://youtu.be/B6RgmnJKf8k"
   },
@@ -777,7 +768,7 @@
    "thumb": "/images/artwork/zentangle/thumb/086.jpg",
    "width": 720,
    "height": 720,
-   "title": "Zentangle® art - - String Style #6 - CZT - Focus Tangle TIPPLE' - Monotangle",
+   "title": "Zentangle® art - String Style #6 - CZT - Focus Tangle 'TIPPLE' - Monotangle",
    "caption": "",
    "video": "https://youtu.be/-mxO7OWUvZY"
   }

@@ -15,7 +15,7 @@
    "thumb": "/images/artwork/inktober2020/thumb/001.jpg",
    "width": 481,
    "height": 456,
-   "title": "",
+   "title": "Official Inktober 2020 prompt list, by Jake Parker",
    "caption": "",
    "video": ""
   },
@@ -24,7 +24,7 @@
    "thumb": "/images/artwork/inktober2020/thumb/002.jpg",
    "width": 720,
    "height": 1080,
-   "title": "Fish - Day#1 - Inktober 2020",
+   "title": "Fish - Day 1 - Inktober 2020",
    "caption": "",
    "video": ""
   },
@@ -33,16 +33,7 @@
    "thumb": "/images/artwork/inktober2020/thumb/003.jpg",
    "width": 720,
    "height": 1081,
-   "title": "Wisp - Day#2 - Inktober 2020",
-   "caption": "",
-   "video": ""
-  },
-  {
-   "image": "/images/artwork/inktober2020/004.jpg",
-   "thumb": "/images/artwork/inktober2020/thumb/004.jpg",
-   "width": 720,
-   "height": 1080,
-   "title": "Blade - Day#5 - Inktober 2020",
+   "title": "Wisp - Day 2 - Inktober 2020",
    "caption": "",
    "video": ""
   },
@@ -51,7 +42,7 @@
    "thumb": "/images/artwork/inktober2020/thumb/005.jpg",
    "width": 720,
    "height": 542,
-   "title": "Bulky - Day#3 - Inktober 2020",
+   "title": "Bulky - Day 3 - Inktober 2020",
    "caption": "",
    "video": ""
   },
@@ -60,7 +51,16 @@
    "thumb": "/images/artwork/inktober2020/thumb/006.jpg",
    "width": 720,
    "height": 542,
-   "title": "Radio - Day#4 - Inktober 2020",
+   "title": "Radio - Day 4 - Inktober 2020",
+   "caption": "",
+   "video": ""
+  },
+  {
+   "image": "/images/artwork/inktober2020/004.jpg",
+   "thumb": "/images/artwork/inktober2020/thumb/004.jpg",
+   "width": 720,
+   "height": 1080,
+   "title": "Blade - Day 5 - Inktober 2020",
    "caption": "",
    "video": ""
   },
@@ -69,7 +69,7 @@
    "thumb": "/images/artwork/inktober2020/thumb/007.jpg",
    "width": 720,
    "height": 513,
-   "title": "Rodent - Day#6 -Inktober2020",
+   "title": "Rodent - Day 6 - Inktober 2020",
    "caption": "",
    "video": ""
   },
@@ -78,7 +78,7 @@
    "thumb": "/images/artwork/inktober2020/thumb/008.jpg",
    "width": 720,
    "height": 1180,
-   "title": "Fancy - Day#7 - Inktober 2020",
+   "title": "Fancy - Day 7 - Inktober 2020",
    "caption": "",
    "video": ""
   },
@@ -87,7 +87,7 @@
    "thumb": "/images/artwork/inktober2020/thumb/009.jpg",
    "width": 720,
    "height": 1172,
-   "title": "Teeth - Day#8 - Inktober 2020",
+   "title": "Teeth - Day 8 - Inktober 2020",
    "caption": "",
    "video": ""
   },
@@ -96,7 +96,7 @@
    "thumb": "/images/artwork/inktober2020/thumb/010.jpg",
    "width": 720,
    "height": 1180,
-   "title": "Throw - Day#9 - Inktober 2020",
+   "title": "Throw - Day 9 - Inktober 2020",
    "caption": "",
    "video": ""
   },
@@ -105,7 +105,7 @@
    "thumb": "/images/artwork/inktober2020/thumb/011.jpg",
    "width": 720,
    "height": 540,
-   "title": "Hope - Day#10 - Inktober2020",
+   "title": "Hope - Day 10 - Inktober 2020",
    "caption": "",
    "video": ""
   },
@@ -114,7 +114,7 @@
    "thumb": "/images/artwork/inktober2020/thumb/012.jpg",
    "width": 720,
    "height": 540,
-   "title": "Disgusting - Day#11 - Inktober2020",
+   "title": "Disgusting - Day 11 - Inktober 2020",
    "caption": "",
    "video": ""
   },
@@ -123,7 +123,7 @@
    "thumb": "/images/artwork/inktober2020/thumb/013.jpg",
    "width": 720,
    "height": 540,
-   "title": "Slippery - Day#12 - Inktober2020",
+   "title": "Slippery - Day 12 - Inktober 2020",
    "caption": "",
    "video": ""
   },
@@ -132,7 +132,7 @@
    "thumb": "/images/artwork/inktober2020/thumb/014.jpg",
    "width": 720,
    "height": 540,
-   "title": "Dune - Day#13 - Inktober2020",
+   "title": "Dune - Day 13 - Inktober 2020",
    "caption": "",
    "video": ""
   },
@@ -141,7 +141,7 @@
    "thumb": "/images/artwork/inktober2020/thumb/015.jpg",
    "width": 720,
    "height": 540,
-   "title": "Armor - Day#14 - Inktober2020",
+   "title": "Armor - Day 14 - Inktober 2020",
    "caption": "",
    "video": ""
   },
@@ -150,7 +150,7 @@
    "thumb": "/images/artwork/inktober2020/thumb/016.jpg",
    "width": 720,
    "height": 540,
-   "title": "Outpost - Day#15 - Inktober2020",
+   "title": "Outpost - Day 15 - Inktober 2020",
    "caption": "",
    "video": ""
   }

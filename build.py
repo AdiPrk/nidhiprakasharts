@@ -17,15 +17,18 @@ import urllib.parse
 ROOT = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(ROOT, "site")
 SITE_URL = "https://www.nidhiprakasharts.com"
-DEFAULT_IMAGE = "/assets/images/nidhi-prakash-arts-logo.png"
+DEFAULT_IMAGE = "/assets/images/share.jpg"
 DOMAIN = "www.nidhiprakasharts.com"
 BASE = os.environ.get("BASE_PATH", "").strip("/")
 BASE = "/" + BASE if BASE else ""
 
 FORM_ENDPOINT = "https://api.web3forms.com/submit"
-FORM_ACCESS_KEY = ""
+FORM_ACCESS_KEY = "c6c09173-50be-4e0e-91e2-600a16231399"  # public by design; restrict it to the domain in the Web3Forms dashboard
+
+BOOKS_URL = "https://www.amazon.com/stores/author/B0982RRRKH?tag=nidhiprakasha-20"
 
 EXTRA_REDIRECTS = [
+    ("/mandala-world-vol1", BOOKS_URL),
     ("/my-artwork/my-tangles/hearts-up-down", "/blog/hearts-up-and-down-tangle/"),
     ("/my-artwork/my-tangles/heart-flare", "/blog/heart-flare-tangle/"),
     ("/my-artwork/my-tangles/kinari1", "/blog/kinari-1-border-frame-tangle/"),
@@ -185,9 +188,10 @@ ARTWORK_MENU = "\n".join(
     for g in GALLERIES)
 
 written, redirects, sitemap = set(), [], []
+lastmod = {}  # page path -> date, for the sitemap (only posts have a real date)
 ASSET_VERSION = hashlib.sha1(b"".join(
     open(os.path.join(ROOT, "static", "assets", p), "rb").read()
-    for p in ("css/site.css", "css/styles.css", "css/slick-theme.min.css", "js/site.js"))).hexdigest()[:8]
+    for p in ("css/bootstrap.min.css", "css/site.css", "css/styles.css", "css/slick-theme.min.css", "js/site.js"))).hexdigest()[:8]
 
 
 def section_of(path):
@@ -197,7 +201,7 @@ def section_of(path):
         return "artwork"
     if path.startswith(("/classes", "/skill-based", "/faq")):
         return "classes"
-    if path.startswith(("/free-downloads", "/material-list", "/mandala-world", "/youtube-sessions")):
+    if path.startswith(("/free-downloads", "/material-list", "/mandala-world", "/youtube")):
         return "resources"
     if path.startswith("/about"):
         return "about"
@@ -206,7 +210,7 @@ def section_of(path):
     return ""
 
 
-def render(path, title, description, content, image=None, og_type="website", scripts="", head_extra="", in_sitemap=True):
+def render(path, title, description, content, image=None, og_type="website", scripts="", head_extra="", in_sitemap=True, noindex=False):
     active = section_of(path)
     page = TEMPLATE
     values = {
@@ -217,7 +221,7 @@ def render(path, title, description, content, image=None, og_type="website", scr
         "og_type": og_type,
         "content": content,
         "scripts": scripts,
-        "head_extra": head_extra,
+        "head_extra": ('\t<meta name="robots" content="noindex">\n' if noindex else "") + head_extra,
         "artwork_menu": ARTWORK_MENU,
         "year": str(datetime.date.today().year),
         "asset_version": ASSET_VERSION,
@@ -287,9 +291,52 @@ def add_redirects(meta, to):
         redirects.append((old, to))
 
 
+def playlist_link(p, group, label="", cls="", inner=""):
+    """A link that plays a YouTube playlist in the lightbox (or opens it on YouTube without JavaScript)."""
+    lid = urllib.parse.quote(p["list"], safe="-_")
+    aria = f' aria-label="{esc(label)}"' if label else ""
+    return (f'<a class="{cls}" href="https://www.youtube.com/playlist?list={lid}" target="_blank" rel="noopener noreferrer"'
+            f' data-fancybox="{group}" data-src="https://www.youtube.com/embed/videoseries?list={lid}"{aria}>{inner}</a>')
+
+
+def playlist_thumb(p):
+    count = f'<span class="np-yt-count">{esc(p["videos"])} videos</span>' if p.get("videos") else ""
+    vid = urllib.parse.quote(p.get("video", ""), safe="-_")
+    return (f'<span class="np-yt-thumb"><img src="https://i.ytimg.com/vi/{vid}/hqdefault.jpg" alt="" width="480" height="360">'
+            f'{count}<span class="np-yt-play" aria-hidden="true"></span></span>')
+
+
+def playlist_card(m):
+    """Turns <yt-playlist list=".." video=".." videos=".." title="..">About it</yt-playlist> into a playlist card.
+    Add the word featured inside the tag for the big "Start here" version."""
+    p = {k: html.unescape(v) for k, v in re.findall(r'([\w-]+)="([^"]*)"', m.group(1))}
+    if not p.get("list") or not p.get("title"):
+        sys.exit(f"yt-playlist needs list and title: {m.group(0)[:120]}")
+    about = " ".join(m.group(2).split())
+    if re.search(r"\bfeatured\b", re.sub(r'"[^"]*"', "", m.group(1))):
+        return f"""<div class="np-yt-feature">
+	{playlist_link(p, "yt-featured", f"Play the {p['title']} playlist", "np-yt-feature-thumb", playlist_thumb(p))}
+	<div class="np-yt-feature-text">
+		<p class="np-yt-eyebrow">Start here</p>
+		<h2>{esc(p["title"])}</h2>
+		<p>{about}</p>
+		<div class="np-hero-actions">
+			{playlist_link(p, "yt-featured-button", "", "book-a-free-button", "Play the playlist")}
+			<a class="np-text-link" href="https://www.youtube.com/playlist?list={urllib.parse.quote(p["list"], safe="-_")}" target="_blank" rel="noopener noreferrer">Open on YouTube</a>
+		</div>
+	</div>
+</div>"""
+    inner = (f'{playlist_thumb(p)}<span class="np-yt-card-text"><span class="np-yt-card-title">{esc(p["title"])}</span>'
+             f'<span class="np-yt-card-about">{about}</span></span>')
+    return playlist_link(p, "yt-" + p["list"], f"Play the {p['title']} playlist", "np-yt-card", inner)
+
+
 def build_pages():
     for f in load_dir("pages"):
         meta, body = parse(f)
+        if meta["draft"]:
+            continue
+        body = re.sub(r"(?s)<yt-playlist\b([^>]*)>(.*?)</yt-playlist>", playlist_card, body)
         path = meta.get("path") or "/" + os.path.splitext(os.path.basename(f))[0] + "/"
         scripts = "\n".join(re.findall(r"(?s)<script(?![^>]*ld\+json).*?</script>", body))
         body = re.sub(r"(?s)<script(?![^>]*ld\+json).*?</script>", "", body)
@@ -336,7 +383,44 @@ def _link_label(url):
     return host or url
 
 
+SVG_TAGS = {"svg", "path", "circle", "g", "rect", "line", "polyline", "polygon", "ellipse"}
+EMPTY_BLOCK = re.compile(r"(?i)<(p|div|h[1-6])>(?:\s|&nbsp;|\xa0|<br\s*/?>|</?(?:b|strong|span|i|em|u)>)*</\1>")
+
+
+def clean_markup(body):
+    """Strips what the old sites left behind: inline fonts and sizes, empty paragraphs, fixed picture sizes."""
+    def tag(m):
+        t = m.group(0)
+        if m.group(1).lower() in SVG_TAGS:
+            return t
+        t = re.sub(r'\s(?:style="[^"]*"|dir="ltr"|role="presentation"|aria-level="\d+"|color:="")', "", t)
+        if m.group(1).lower() == "a" and 'target="_blank"' in t and "rel=" not in t:
+            t = t[:-1] + ' rel="noopener noreferrer">'
+        if m.group(1).lower() == "iframe" and "loading=" not in t:
+            t = t[:-1] + ' loading="lazy">'
+        return t
+    body = re.sub(r"<([a-zA-Z][a-zA-Z0-9]*)\b[^>]*>", tag, body)
+    while True:
+        cleaner = EMPTY_BLOCK.sub("", body)
+        if cleaner == body:
+            break
+        body = cleaner
+
+    def picture(m):
+        t = m.group(0)
+        w = re.search(r'\swidth="(\d+)"', t)
+        if w and int(w.group(1)) <= 100:  # the small signature at the end of a post
+            return t if re.search(r'\balt="[^"]+"', t) else re.sub(r'\salt=""', "", t)[:-1].rstrip("/").rstrip() + ' alt="Nidhi Prakash\'s signature">'
+        t = re.sub(r'\s(?:width|height)="\d+"', "", t)
+        src = re.search(r'\ssrc="([^"]+)"', t)
+        return f'<a class="np-zoom" href="{src.group(1)}" data-fancybox="post">{t}</a>' if src else t
+    parts = re.split(r"(?s)(<a\b.*?</a>)", body)
+    parts[::2] = [re.sub(r"<img\b[^>]*>", picture, part) for part in parts[::2]]
+    return "".join(parts)
+
+
 def tidy_body(body, title):
+    body = clean_markup(body)
     def relabel(m):
         attrs, text = m.group(1), m.group(2)
         plain = html.unescape(re.sub(r"<[^>]+>", "", text)).replace("\xa0", " ").strip()
@@ -475,6 +559,7 @@ def build_blog():
                image=p.get("image"), og_type="article",
                head_extra=f'\t<script type="application/ld+json">{ld}</script>')
         add_redirects(p, p["path"])
+        lastmod[p["path"]] = p["date"]
     return posts
 
 
@@ -494,6 +579,8 @@ def site_file(url):
 
 PHOTO_CACHE = os.path.join(ROOT, ".photo-cache")
 SHRINK_JPEG_OVER = 300_000
+JPEG_BYTES_PER_PIXEL = 0.45  # well-saved photos are about 0.1 to 0.3; more than this means badly compressed
+SHRINK_JPEG_FROM = 60_000
 SHRINK_PNG_OVER = 800_000
 PNG_SIDE = 1400
 
@@ -507,7 +594,8 @@ def _shrunk(path, top, rel=""):
             limit = 960
         if rel.startswith("images/blog/"):
             limit = 1600
-        if fmt == "JPEG" and (max(im.size) > limit or size > SHRINK_JPEG_OVER):
+        heavy = size > SHRINK_JPEG_OVER or size > JPEG_BYTES_PER_PIXEL * im.size[0] * im.size[1]
+        if fmt == "JPEG" and (max(im.size) > limit or heavy):
             im = ImageOps.exif_transpose(im)
             im.thumbnail((limit, limit), Image.LANCZOS)
             if im.mode not in ("RGB", "L"):
@@ -539,7 +627,7 @@ def shrink_large_photos():
     count = 0
     used = set()
     os.makedirs(PHOTO_CACHE, exist_ok=True)
-    for top in ("uploads", "images"):
+    for top in ("uploads", "images", "assets/images"):
         for dirpath, _, files in os.walk(os.path.join(OUT, top)):
             for name in files:
                 if not name.lower().endswith(PHOTO_EXT):
@@ -547,7 +635,7 @@ def shrink_large_photos():
                 path = os.path.join(dirpath, name)
                 rel = os.path.relpath(path, OUT).replace(os.sep, "/")
                 st = os.stat(path)
-                key = hashlib.sha1(f"{rel}|{st.st_size}|{int(st.st_mtime)}|v5".encode()).hexdigest()
+                key = hashlib.sha1(f"{rel}|{st.st_size}|{int(st.st_mtime)}|v6".encode()).hexdigest()
                 cached = os.path.join(PHOTO_CACHE, key + os.path.splitext(name)[1].lower())
                 unchanged = os.path.join(PHOTO_CACHE, key + ".same")
                 used.update((os.path.basename(cached), os.path.basename(unchanged)))
@@ -556,7 +644,7 @@ def shrink_large_photos():
                     continue
                 if os.path.exists(unchanged):
                     continue
-                if st.st_size < SHRINK_JPEG_OVER // 2 and not name.lower().endswith(".png") and not rel.startswith("uploads/sliders/"):
+                if st.st_size < SHRINK_JPEG_FROM and not name.lower().endswith(".png") and not rel.startswith("uploads/sliders/"):
                     continue
                 try:
                     if _shrunk(path, top, rel):
@@ -676,7 +764,7 @@ def build_galleries():
 	<div class="container">
 		<div class="title-heading-section">
 			<h1 class="heading-title-h2">My Artwork</h1>
-			<p class="np-lead">Artwork by Nidhi Prakash, Certified Zentangle Teacher. Enjoy it, and feel free to use it for your own learning. Pick a category to see the pieces, many with a step-by-step video.</p>
+			<p class="np-lead">Artwork by Nidhi Prakash, Certified Zentangle Teacher. Enjoy it, and feel free to use it for your own learning. Pick a category to see the pieces. Some Zentangle pieces link to a step-by-step video.</p>
 		</div>
 		<div class="np-cards">
 			{chr(10).join(cards)}
@@ -689,7 +777,7 @@ def build_galleries():
 
 
 def redirect_page(to, absolute=False, keep_path=False):
-    full = SITE_URL + to
+    full = to if to.startswith("http") else SITE_URL + to
     url = full if absolute else to
     js = (f"location.replace({json.dumps(SITE_URL)}+location.pathname+location.search+location.hash)"
           if keep_path else f"location.replace({json.dumps(url)})")
@@ -725,15 +813,16 @@ def build_extras():
     render("/thank-you/", "Thank you | Nidhi Prakash Arts", "Your message has been sent.", """<section class="np-thanks">
 	<div class="container">
 		<h1 class="heading-title-h2">Thank you!</h1>
-		<p>Your message has reached Nidhi. She will get back to you soon, usually within a day or two.</p>
+		<p>Your message has reached Nidhi. She'll email or call you within a day or two to set up a time for your free consultation.</p>
+		<p>While you wait, try a <a href="/youtube/">free lesson on YouTube</a> or grab a <a href="/free-downloads/">free download</a>.</p>
 		<div class="np-center"><a class="book-a-free-button mt-4" href="/">Back to the home page</a></div>
 	</div>
-</section>""", in_sitemap=False)
+</section>""", in_sitemap=False, noindex=True)
     prefix_rules = [(old[:-1], new) for old, new in redirects + EXTRA_REDIRECTS if old.endswith("*")]
     forward = ("<script>(function(){var b=" + json.dumps(BASE) + ",r=" + json.dumps(prefix_rules) + ",p=location.pathname;"
                "if(b&&p.indexOf(b)===0)p=p.slice(b.length);"
                "for(var i=0;i<r.length;i++)if(p.indexOf(r[i][0])===0){location.replace(b+r[i][1]);return}})()</script>")
-    render("/404.html", "Page not found | Nidhi Prakash Arts", "", head_extra=forward, in_sitemap=False, content="""<section class="np-404">
+    render("/404.html", "Page not found | Nidhi Prakash Arts", "", head_extra=forward, in_sitemap=False, noindex=True, content="""<section class="np-404">
 	<div class="container">
 		<h1 class="heading-title-h2">This page has moved or no longer exists</h1>
 		<p class="np-lead">Try the <a href="/">home page</a>, the <a href="/#art-classes">art classes</a>, the <a href="/blog/">blog</a> or <a href="/my-artwork/">my artwork</a>.</p>
@@ -757,10 +846,10 @@ def build_extras():
     open(os.path.join(OUT, "CNAME"), "w", encoding="utf-8", newline="\n").write(DOMAIN + "\n")
     open(os.path.join(OUT, ".nojekyll"), "w").close()
     if not FORM_ACCESS_KEY:
-        print("Note: FORM_ACCESS_KEY in build.py is empty, so the contact form won't send yet.")
+        sys.exit("FORM_ACCESS_KEY in build.py is empty, so the contact form can't send. Add the Web3Forms key.")
 
-    today = datetime.date.today().isoformat()
-    urls = "\n".join(f"  <url><loc>{SITE_URL}{p}</loc><lastmod>{today}</lastmod></url>" for p in sorted(set(sitemap)))
+    urls = "\n".join(f"  <url><loc>{SITE_URL}{p}</loc>" + (f"<lastmod>{lastmod[p]}</lastmod>" if p in lastmod else "") + "</url>"
+                     for p in sorted(set(sitemap)))
     open(os.path.join(OUT, "sitemap.xml"), "w", encoding="utf-8", newline="\n").write(
         f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}\n</urlset>\n')
     open(os.path.join(OUT, "robots.txt"), "w", encoding="utf-8", newline="\n").write(

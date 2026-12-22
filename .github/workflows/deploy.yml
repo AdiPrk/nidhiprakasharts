@@ -26,6 +26,8 @@ jobs:
       - uses: actions/configure-pages@v5
         id: pages
       - run: python build.py
+      - name: Check links
+        run: python tools/check_links.py site
       - uses: actions/upload-pages-artifact@v4
         with:
           path: site
