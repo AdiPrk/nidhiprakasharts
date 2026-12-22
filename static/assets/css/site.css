@@ -1089,7 +1089,6 @@ input.form-control.custom-otherinput:focus { border-bottom-color: var(--np-navy)
 .slider {
   --n: 4;
   --gap: 18px;
-  --fade: 56px;
   display: grid;
   grid-auto-flow: column;
   grid-auto-columns: calc((100% - (var(--n) - 1) * var(--gap)) / var(--n));
@@ -1102,19 +1101,8 @@ input.form-control.custom-otherinput:focus { border-bottom-color: var(--np-navy)
   overscroll-behavior-x: contain;
   scroll-snap-type: x mandatory;
   scrollbar-width: none;
-  -webkit-mask: linear-gradient(90deg, #000 calc(100% - var(--fade)), transparent);
-          mask: linear-gradient(90deg, #000 calc(100% - var(--fade)), transparent);
 }
 .slider::-webkit-scrollbar { display: none; }
-.slider.np-scrolled {
-  -webkit-mask: linear-gradient(90deg, transparent, #000 var(--fade), #000 calc(100% - var(--fade)), transparent);
-          mask: linear-gradient(90deg, transparent, #000 var(--fade), #000 calc(100% - var(--fade)), transparent);
-}
-.slider.np-scrolled.np-at-end {
-  -webkit-mask: linear-gradient(90deg, transparent, #000 var(--fade));
-          mask: linear-gradient(90deg, transparent, #000 var(--fade));
-}
-.slider.np-at-end:not(.np-scrolled) { -webkit-mask: none; mask: none; }
 .slider > * { min-width: 0; scroll-snap-align: start; }
 .slider img { -webkit-user-drag: none; user-select: none; }
 .slider.np-dragging { scroll-snap-type: none; cursor: grabbing; }
@@ -1128,7 +1116,7 @@ input.form-control.custom-otherinput:focus { border-bottom-color: var(--np-navy)
 .slider.slider-for { --n: 4.4; --gap: 16px; }
 .slider.slider-for img { display: block; width: 100%; height: auto; aspect-ratio: 29 / 25; object-fit: cover; border-radius: 2px; }
 @media (max-width: 991px) { .slider.slider-for { --n: 3.3; } }
-@media (max-width: 767px) { .slider.slider-for { --n: 1.7; --gap: 12px; --fade: 36px; } }
+@media (max-width: 767px) { .slider.slider-for { --n: 1.7; --gap: 12px; } }
 .zentangle-inspired-section.np-hero + .slider-section { padding-top: 32px; padding-bottom: 8px; }
 
 /* Reviews */
@@ -1141,7 +1129,7 @@ input.form-control.custom-otherinput:focus { border-bottom-color: var(--np-navy)
 .slider-testimonial .testimonial-profile-detail h3 { margin: 0; }
 @media (max-width: 1366px) { .slider.slider-testimonial { --n: 2.4; } }
 @media (max-width: 1200px) { .slider.slider-testimonial { --n: 2.3; } }
-@media (max-width: 767px) { .slider.slider-testimonial { --n: 1.15; --gap: 24px; --fade: 32px; } }
+@media (max-width: 767px) { .slider.slider-testimonial { --n: 1.15; --gap: 24px; } }
 .np-slide-word:disabled { opacity: .35; cursor: default; }
 .np-slide-word:disabled::after { display: none; }
 
@@ -1150,7 +1138,7 @@ input.form-control.custom-otherinput:focus { border-bottom-color: var(--np-navy)
 .slider.slider-instgram a { display: block; }
 .slider.slider-instgram img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 3px; }
 @media (max-width: 1200px) { .slider.slider-instgram { --n: 2.6; } }
-@media (max-width: 767px) { .slider.slider-instgram { --n: 1.6; --gap: 12px; --fade: 32px; } }
+@media (max-width: 767px) { .slider.slider-instgram { --n: 1.6; --gap: 12px; } }
 
 /* ---------- Picture and video viewer ---------- */
 html.np-lb-open { overflow: hidden; }
@@ -1294,7 +1282,7 @@ dl.np-facts.np-facts-wide dd { white-space: nowrap; }
 .slider.slider-skill-based a { display: block; padding: 10px; background: #fff; box-shadow: 0 1px 2px rgba(25, 25, 26, .08), 0 18px 30px -24px rgba(25, 25, 26, .45); }
 .slider.slider-skill-based img { display: block; width: 100%; height: auto; clip-path: inset(2px); }
 @media (max-width: 767px) {
-  .slider.slider-skill-based { --n: 1.12; --gap: 16px; --fade: 28px; }
+  .slider.slider-skill-based { --n: 1.12; --gap: 16px; }
   .np-hero-text.np-hero-text-left { padding-right: 12px; margin-bottom: 36px; }
   dl.np-facts.np-facts-wide dd { white-space: normal; }
 }
@@ -1334,3 +1322,16 @@ label[for="classChoice"], .main-custom-label { font-size: 13px !important; font-
 .zentangle-inspired-section figure.np-hero-img:hover img, .gallery-class-box figure:hover img { opacity: 1; }
 .gallery-class-box figure a:hover img { opacity: .92; }
 @media (max-width: 991px) { .art-journey-section h2 { padding-top: 0 !important; } }
+
+/* ---------- The String: a pencil line and ink tangles in the page margin (js/string.js) ---------- */
+main[data-np-string] { position: relative; }
+.np-string { position: absolute; top: 0; left: 0; z-index: 1; overflow: visible; pointer-events: none; }
+.np-string-pencil { fill: none; stroke: #4B4A52; stroke-opacity: .42; stroke-width: 1.15; stroke-linecap: round; stroke-linejoin: round; }
+.np-string-grain { stroke-opacity: .16; stroke-width: .8; }
+.np-string-dot { fill: #4B4A52; fill-opacity: .5; opacity: 0; transition: opacity .5s ease; }
+.np-string-dot.is-on { opacity: 1; }
+.np-string-ink { fill: none; stroke: var(--np-navy); stroke-opacity: .58; stroke-width: 1.05; stroke-linecap: round; stroke-linejoin: round; }
+.np-string-ink-dot { fill: var(--np-navy); fill-opacity: .62; opacity: 0; }
+.np-string-sketch { stroke-opacity: .36; stroke-width: 1; }
+.np-string-pencil-dot { fill: #4B4A52; fill-opacity: .55; opacity: 0; }
+@media print { .np-string { display: none; } }

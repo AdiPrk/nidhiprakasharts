@@ -34,8 +34,6 @@
     function edges() {
       queued = false;
       var m = max(), x = Math.abs(row.scrollLeft);
-      row.classList.toggle('np-scrolled', x > 2);
-      row.classList.toggle('np-at-end', x >= m - 2);
       if (prev) { prev.disabled = x <= 2; next.disabled = x >= m - 2; }
     }
     function later() { if (!queued) { queued = true; requestAnimationFrame(edges); } }

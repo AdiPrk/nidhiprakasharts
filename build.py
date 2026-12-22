@@ -191,7 +191,7 @@ written, redirects, sitemap = set(), [], []
 lastmod = {}  # page path -> date, for the sitemap (only posts have a real date)
 ASSET_VERSION = hashlib.sha1(b"".join(
     open(os.path.join(ROOT, "static", "assets", p), "rb").read()
-    for p in ("css/bootstrap.min.css", "css/site.css", "css/styles.css", "js/site.js"))).hexdigest()[:8]
+    for p in ("css/bootstrap.min.css", "css/site.css", "css/styles.css", "js/site.js", "js/string.js"))).hexdigest()[:8]
 
 
 def section_of(path):
@@ -210,7 +210,7 @@ def section_of(path):
     return ""
 
 
-def render(path, title, description, content, image=None, og_type="website", scripts="", head_extra="", in_sitemap=True, noindex=False):
+def render(path, title, description, content, image=None, og_type="website", scripts="", head_extra="", in_sitemap=True, noindex=False, string=True):
     active = section_of(path)
     page = TEMPLATE
     values = {
@@ -220,7 +220,10 @@ def render(path, title, description, content, image=None, og_type="website", scr
         "og_image": SITE_URL + (image or DEFAULT_IMAGE),
         "og_type": og_type,
         "content": content,
-        "scripts": scripts,
+        # "The String": the pencil line in the page margin (static/assets/js/string.js). On
+        # for every page; a page can leave it out with `string: false` in its front matter.
+        "main_attrs": " data-np-string" if string else "",
+        "scripts": scripts + (f'\n<script src="/assets/js/string.js?v={ASSET_VERSION}" defer></script>' if string else ""),
         "head_extra": ('\t<meta name="robots" content="noindex">\n' if noindex else "") + head_extra,
         "artwork_menu": ARTWORK_MENU,
         "year": str(datetime.date.today().year),
@@ -341,7 +344,7 @@ def build_pages():
         scripts = "\n".join(re.findall(r"(?s)<script(?![^>]*ld\+json).*?</script>", body))
         body = re.sub(r"(?s)<script(?![^>]*ld\+json).*?</script>", "", body)
         render(path, meta.get("title", "Nidhi Prakash Arts"), meta.get("description", ""), body,
-               image=meta.get("image"), scripts=scripts)
+               image=meta.get("image"), scripts=scripts, string=meta.get("string") is not False)
         add_redirects(meta, path)
 
 
