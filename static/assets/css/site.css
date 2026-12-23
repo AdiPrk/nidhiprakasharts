@@ -797,8 +797,8 @@ h2.np-post-title a:hover { color: var(--np-ink); }
 .np-card h2 { font-family: Nelphim, 'Nelphim Stand-in'; color: var(--np-navy); font-size: 26px; margin: 0 0 4px; }
 .np-card p { font-family: 'Lexend Deca', 'Lexend Stand-in', sans-serif; color: var(--np-muted); font-size: 14px; margin: 0; }
 
-.np-links { columns: 2; column-gap: 48px; padding: 0; list-style: none; }
-@media (max-width: 767px) { .np-links { columns: 1; } }
+.np-links { columns: 2; column-gap: 32px; padding: 0; list-style: none; }
+@media (max-width: 991px) { .np-links { columns: 1; } }
 .np-links li { break-inside: avoid; padding: 10px 0; border-bottom: 1px solid #eee; }
 .np-links a { color: var(--np-navy); }
 
