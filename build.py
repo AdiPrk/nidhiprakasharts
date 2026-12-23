@@ -220,8 +220,7 @@ def render(path, title, description, content, image=None, og_type="website", scr
         "og_image": SITE_URL + (image or DEFAULT_IMAGE),
         "og_type": og_type,
         "content": content,
-        # "The String": the pencil line in the page margin (static/assets/js/string.js). On
-        # for every page; a page can leave it out with `string: false` in its front matter.
+        # js/string.js; `string: false` in front matter turns it off
         "main_attrs": " data-np-string" if string else "",
         "scripts": scripts + (f'\n<script src="/assets/js/string.js?v={ASSET_VERSION}" defer fetchpriority="high"></script>' if string else ""),
         "head_extra": ('\t<meta name="robots" content="noindex">\n' if noindex else "") + head_extra,

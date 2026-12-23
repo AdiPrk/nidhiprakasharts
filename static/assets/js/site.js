@@ -1,7 +1,3 @@
-/* Nidhi Prakash Arts: the site's own script, no libraries.
-   - swipe rows (the art strips, reviews and video rows)
-   - a picture and video viewer (links with data-fancybox)
-   - the menu, the phone menu and the FAQ answers */
 (function () {
   'use strict';
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -9,7 +5,7 @@
   var canHover = window.matchMedia('(hover: hover)');
   var each = function (sel, fn, root) { Array.prototype.forEach.call((root || document).querySelectorAll(sel), fn); };
 
-  /* ---------- Swipe rows ---------- */
+  /* Swipe rows */
   var ROWS = {
     'slider-for': { label: 'Artwork', autoplay: 3500 },
     'slider-testimonial': { label: 'Reviews from past students', buttons: true },
@@ -46,7 +42,7 @@
     window.addEventListener('resize', later);
     window.addEventListener('load', later);
 
-    // With a mouse, the row can be dragged sideways like on a phone.
+    // mouse dragging
     var drag = null, swallowClick = false;
     row.addEventListener('dragstart', function (e) { e.preventDefault(); });
     row.addEventListener('pointerdown', function (e) {
@@ -118,7 +114,7 @@
     each('.slider.' + cls, function (row) { setupRow(row, ROWS[cls], ++rowCount); });
   });
 
-  /* ---------- Artwork galleries: each piece at its real shape, still in left-to-right order ---------- */
+  /* Artwork galleries */
   if ('ResizeObserver' in window) {
     each('.np-masonry', function (grid) {
       var ro = new ResizeObserver(function (entries) {
@@ -132,7 +128,7 @@
     });
   }
 
-  /* ---------- Picture and video viewer ---------- */
+  /* Picture and video viewer */
   var lb = null, lbParts = {}, group = [], index = 0, lockedPad = '';
 
   function videoUrl(url) {
@@ -251,7 +247,7 @@
     });
   }
 
-  /* ---------- Menu drop-downs ---------- */
+  /* Menu drop-downs */
   var toggles = document.querySelectorAll('[data-bs-toggle="dropdown"]');
   function setOpen(t, open) {
     t.classList.toggle('show', open);
@@ -267,7 +263,7 @@
   Array.prototype.forEach.call(toggles, function (t) {
     var dd = t.parentNode;
     t.addEventListener('click', function (e) {
-      // On a desktop with a mouse the menu opens on hover, so a click follows the link.
+      // the menu opens on hover here, so a click follows the link
       if (desktop.matches && e.detail > 0 && canHover.matches) return;
       e.preventDefault();
       var open = !t.classList.contains('show');
@@ -303,7 +299,7 @@
     if (!(e.target.closest && e.target.closest('.dropdown'))) closeAll();
   });
 
-  /* ---------- Phone menu and FAQ answers (open and close with a slide) ---------- */
+  /* Phone menu and FAQ */
   function slide(el, open) {
     if (el.classList.contains('collapsing') || el.classList.contains('show') === open) return;
     if (open) {
