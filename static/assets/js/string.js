@@ -1568,7 +1568,7 @@
   // Only touches strokes that changed, to keep scrolling smooth.
   function inkTo(t, clock) {
     t.clock = clock;
-    if (t.area) t.area.classList.toggle('is-on', clock > t.end / 2);
+    if (t.area) t.area.classList.toggle('is-on', clock > 0);
     t.items.forEach(function (it) {
       var p = clamp((clock - it.delay) / it.dur, 0, 1);
       if (p === it.p) return;
