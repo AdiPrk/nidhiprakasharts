@@ -62,6 +62,11 @@
     font-display: swap;
 
 }
+
+/* Shown until the web fonts arrive, stretched to the same width so the text doesn't rewrap */
+@font-face { font-family: 'Lexend Stand-in'; font-weight: 300; src: local('Arial'), local('Roboto'); size-adjust: 106.4%; ascent-override: 94%; descent-override: 23.5%; line-gap-override: 0%; }
+@font-face { font-family: 'Lexend Stand-in'; font-weight: 400; src: local('Arial'), local('Roboto'); size-adjust: 109.5%; ascent-override: 91.3%; descent-override: 22.8%; line-gap-override: 0%; }
+@font-face { font-family: 'Nelphim Stand-in'; src: local('Times New Roman'), local('Noto Serif'); size-adjust: 111.8%; ascent-override: 83.9%; descent-override: 22.4%; line-gap-override: 1.1%; }
    input[type="date"]::-webkit-calendar-picker-indicator {
     background: transparent;
     bottom: 0;
@@ -169,7 +174,7 @@
 
     text-align: center;
 
-    font-family: Lexend Deca;
+    font-family: 'Lexend Deca', 'Lexend Stand-in';
 
     font-size: 11px;
 
@@ -191,7 +196,7 @@
 
     text-align: center;
 
-    font-family: Lexend Deca;
+    font-family: 'Lexend Deca', 'Lexend Stand-in';
 
     font-size: 11px;
 
@@ -215,7 +220,7 @@
 
     text-align: left;
 
-    font-family: Lexend Deca;
+    font-family: 'Lexend Deca', 'Lexend Stand-in';
 
     font-size: 11px;
 
@@ -321,7 +326,7 @@
 
     color: #293472;
 
-    font-family: Nelphim;
+    font-family: Nelphim, 'Nelphim Stand-in';
 
     font-size: 55px;
 
@@ -339,7 +344,7 @@
 
     text-align: justify;
 
-    font-family: Lexend Deca;
+    font-family: 'Lexend Deca', 'Lexend Stand-in';
 
     font-size: 14px;
 
@@ -359,7 +364,7 @@
 
     text-align: center;
 
-    font-family: Nelphim ;
+    font-family: Nelphim, 'Nelphim Stand-in' ;
 
     font-size: 50px;
 
@@ -391,7 +396,7 @@
 
     text-align: center;
 
-    font-family: Lexend Deca;
+    font-family: 'Lexend Deca', 'Lexend Stand-in';
 
     font-size: 18px;
 
@@ -467,7 +472,7 @@ a.book-a-free-button:hover {
 
     text-align: center;
 
-    font-family: Lexend Deca;
+    font-family: 'Lexend Deca', 'Lexend Stand-in';
 
     font-size: 14px;
 
@@ -509,7 +514,7 @@ a.book-a-free-button:hover {
 
     text-align: center;
 
-    font-family: Lexend Deca;
+    font-family: 'Lexend Deca', 'Lexend Stand-in';
 
     font-size: 15px;
 
@@ -531,7 +536,7 @@ a.book-a-free-button:hover {
 
     color: #FFF;
 
-    font-family: Lexend Deca;
+    font-family: 'Lexend Deca', 'Lexend Stand-in';
 
     font-size: 11px;
 
@@ -565,7 +570,7 @@ a.book-a-free-button:hover {
 
 	text-align: center;
 
-	font-family: Lexend Deca;
+	font-family: 'Lexend Deca', 'Lexend Stand-in';
 
 	font-size: 18px;
 
@@ -641,7 +646,7 @@ h2.zentangle-inspired-heading{
 
 	color: #293472;
 
-	font-family: Nelphim ;
+	font-family: Nelphim, 'Nelphim Stand-in' ;
 
 	font-size: 70px;
 
@@ -695,7 +700,7 @@ h2.zentangle-inspired-heading{
 
 	color: #293472;
 
-	font-family: Nelphim ;
+	font-family: Nelphim, 'Nelphim Stand-in' ;
 
 	font-size: 40px;
 
@@ -761,7 +766,7 @@ h2.zentangle-inspired-heading{
 
     text-align: center;
 
-    font-family: Nelphim;
+    font-family: Nelphim, 'Nelphim Stand-in';
 
     font-size: 25px;
 
@@ -783,7 +788,7 @@ h2.zentangle-inspired-heading{
 
 	text-align: center;
 
-	font-family: Lexend Deca;
+	font-family: 'Lexend Deca', 'Lexend Stand-in';
 
 	font-size: 13px;
 
@@ -805,7 +810,7 @@ h2.zentangle-inspired-heading{
 
 	text-align: center;
 
-	font-family: Lexend Deca;
+	font-family: 'Lexend Deca', 'Lexend Stand-in';
 
 	font-size: 13px;
 
@@ -853,7 +858,7 @@ h2.zentangle-inspired-heading{
 
     color: #293472;
 
-	font-family: Nelphim ;
+	font-family: Nelphim, 'Nelphim Stand-in' ;
 
 	font-size: 44.824px;
 
@@ -935,7 +940,7 @@ h2.zentangle-inspired-heading{
 
     color: #19191A;
 
-    font-family: Lexend Deca;
+    font-family: 'Lexend Deca', 'Lexend Stand-in';
 
     font-size: 13px;
 
@@ -979,7 +984,7 @@ footer {
 
 	text-align: center;
 
-	font-family: Lexend Deca;
+	font-family: 'Lexend Deca', 'Lexend Stand-in';
 
 	font-size: 13px;
 
@@ -1023,7 +1028,7 @@ a.know-more-btn {
 
     color: #FFF;
 
-    font-family: Lexend Deca;
+    font-family: 'Lexend Deca', 'Lexend Stand-in';
 
     font-size: 13px;
 
@@ -1117,7 +1122,7 @@ section.contact-me-section {
 
     text-align: center;
 
-    font-family: Nelphim;
+    font-family: Nelphim, 'Nelphim Stand-in';
 
     font-size: 40px;
 
@@ -1137,7 +1142,7 @@ section.contact-me-section {
 
 	text-align: center;
 
-	font-family: Lexend Deca;
+	font-family: 'Lexend Deca', 'Lexend Stand-in';
 
 	font-size: 13px;
 
@@ -1253,7 +1258,7 @@ box-shadow: 0px 2px 2px 0px rgba(0, 0, 0, 0.05);
 
     color: #293472;
 
-    font-family: Lexend Deca;
+    font-family: 'Lexend Deca', 'Lexend Stand-in';
 
     font-size: 16px;
 
@@ -1321,7 +1326,7 @@ box-shadow: 0px 2px 2px 0px rgba(0, 0, 0, 0.05);
 
   font-weight:600;
 
-  font-family: Lexend Deca;
+  font-family: 'Lexend Deca', 'Lexend Stand-in';
 
   transform: translateY(-50%) scale(.9)!important;
 
@@ -1373,7 +1378,7 @@ box-shadow: 0px 2px 2px 0px rgba(0, 0, 0, 0.05);
 
  color: #000;
 
- font-family: Lexend Deca;
+ font-family: 'Lexend Deca', 'Lexend Stand-in';
 
  font-size: 12px;
 
@@ -1411,7 +1416,7 @@ box-shadow: 0px 2px 2px 0px rgba(0, 0, 0, 0.05);
 
 	color: #293472;
 
-	font-family: Nelphim ;
+	font-family: Nelphim, 'Nelphim Stand-in' ;
 
 	font-size: 70px;
 
@@ -2133,7 +2138,7 @@ color: #19191A;
 
 text-align: justify;
 
-font-family: Lexend Deca;
+font-family: 'Lexend Deca', 'Lexend Stand-in';
 
 font-size: 17px;
 
@@ -2153,7 +2158,7 @@ h2.zentangle-inspired-heading span.np-sub-heading{
 
 color: #293472;
 
-font-family: Nelphim ;
+font-family: Nelphim, 'Nelphim Stand-in' ;
 
 font-size: 50px;
 
@@ -2187,7 +2192,7 @@ color: #19191A;
 
 text-align: justify;
 
-font-family: Lexend Deca;
+font-family: 'Lexend Deca', 'Lexend Stand-in';
 
 font-size: 19px;
 
@@ -2207,7 +2212,7 @@ color: #293472;
 
 text-align: justify;
 
-font-family: Lexend Deca;
+font-family: 'Lexend Deca', 'Lexend Stand-in';
 
 font-size: 25px;
 
@@ -2227,7 +2232,7 @@ section.zentangle-inspired-section.buddy-artist ul{
 
 color: #19191A;
 
-font-family: Lexend Deca;
+font-family: 'Lexend Deca', 'Lexend Stand-in';
 
 font-size: 19px;
 
@@ -2253,7 +2258,7 @@ width:100%;
 
 color: #19191A;
 
-font-family: Lexend Deca;
+font-family: 'Lexend Deca', 'Lexend Stand-in';
 
 font-size: 25px;
 
@@ -2275,7 +2280,7 @@ color: #293472;
 
 text-align: center;
 
-font-family: Nelphim ;
+font-family: Nelphim, 'Nelphim Stand-in' ;
 
 font-size: 50px;
 
@@ -2293,7 +2298,7 @@ text-transform: capitalize;
 
 color: #000;
 
-font-family: Lexend Deca;
+font-family: 'Lexend Deca', 'Lexend Stand-in';
 
 font-size: 15px;
 
@@ -2315,7 +2320,7 @@ color: #19191A;
 
 text-align: justify;
 
-font-family: Lexend Deca;
+font-family: 'Lexend Deca', 'Lexend Stand-in';
 
 font-size: 14px;
 
@@ -2341,7 +2346,7 @@ color: #19191A;
 
 text-align: justify;
 
-font-family: Lexend Deca;
+font-family: 'Lexend Deca', 'Lexend Stand-in';
 
 font-size: 14px;
 
@@ -2467,7 +2472,7 @@ font-size: 13px;
 
 color: #121416;
 
-font-family: Lexend Deca;
+font-family: 'Lexend Deca', 'Lexend Stand-in';
 
 font-size: 12px;
 
@@ -2562,7 +2567,7 @@ h2.zentangle-inspired-heading, .my-blogs-list-section .row:first-child .col-md-4
 .privacy-policy-section h5, .privacy-policy-section h2.h5{
     color: #293472;
     text-align: justify;
-    font-family: Lexend Deca;
+    font-family: 'Lexend Deca', 'Lexend Stand-in';
     font-size: 25px;
     font-style: normal;
     font-weight: 600;
@@ -2573,7 +2578,7 @@ h2.zentangle-inspired-heading, .my-blogs-list-section .row:first-child .col-md-4
 .privacy-policy-section p {
     color: #19191A;
     text-align: justify;
-    font-family: Lexend Deca;
+    font-family: 'Lexend Deca', 'Lexend Stand-in';
     font-size: 19px;
     font-style: normal;
     font-weight: 300;

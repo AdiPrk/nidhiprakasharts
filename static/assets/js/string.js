@@ -16,8 +16,9 @@
   var PEN = 0.72;         // pen height, fraction of the window
   var PEN_SPEED = 1400;   // px/s
   var INK_SPEED = 230;    // px/s
-  var RUB_OUT = 2.5;      // erases this many times faster
+  var INK_TRAVEL = 90;    // px the pen moves while a tangle goes from blank to finished
   var INK_LONGEST = 4.5;  // max seconds per tangle
+  var NOTE_WIDTH = 114;   // px, narrower if the margin is
   var SETS = 6;           // drawings per page
   var BLOCKERS = 'img,video,iframe,canvas,figure,picture,button,input,select,textarea,' +
     'h1,h2,h3,h4,h5,h6,p,li,dt,dd,blockquote,table,.slider';
@@ -37,8 +38,9 @@
   var set = asked ? (asked[1] - 1 + SETS) % SETS : Math.floor(Math.random() * SETS);
   var seed = hash(location.pathname + (set ? '#' + set : ''));
   var svg = null;
+  var notes = null;
   var geo = null;
-  var layout = '';         // what geo was measured from
+  var drawn = null;        // what the last build measured and placed
   var drawnY = -Infinity;  // pen position, relative to main
   var target = -Infinity;
   var frame = 0;
@@ -110,6 +112,19 @@
   }
 
   // Points every `gap` px along smooth(pts). getPointAtLength froze long pages.
+  function pointsOf(d) {
+    var n = d.match(/-?[\d.]+/g), pts = [];
+    for (var i = 0; i + 1 < n.length; i += 2) pts.push([+n[i], +n[i + 1]]);
+    return pts;
+  }
+
+  // Exact for straight lines, a touch long for curves. getTotalLength() makes the browser lay out the page every time.
+  function lengthOf(d) {
+    return pointsOf(d).reduce(function (sum, p, i, pts) {
+      return i ? sum + Math.hypot(p[0] - pts[i - 1][0], p[1] - pts[i - 1][1]) : 0;
+    }, 0);
+  }
+
   function walk(pts, gap) {
     var out = [{ len: 0, x: pts[0][0], y: pts[0][1] }], len = 0, next = gap, p = pts[0];
     for (var i = 0; i < pts.length - 1; i++) {
@@ -914,34 +929,6 @@
 
   /* Motifs from the mandalas and artwork */
 
-  // a petal is cut where the one in front covers it
-  function lotus(c) {
-    var P = spot(c, mid(c)), m = [], base = [32, 20], U = base[0], V = base[1], up = -PI / 2;
-    var rows = [{ lean: 0, L: 42, W: 8 }, { lean: 0.52, L: 38, W: 7 }, { lean: 1, L: 33, W: 6 }, { lean: 1.42, L: 28, W: 4.6 }];
-    function covered(p, row, a) {
-      var x = p[0] - U, y = p[1] - V, t = (x * Math.cos(a) + y * Math.sin(a)) / row.L;
-      return t > 0.001 && t < 1 && Math.abs(y * Math.cos(a) - x * Math.sin(a)) < leafWidth(t, row.W) - 0.05;
-    }
-    m.push(P.curve([[0, 48], [12, 46], [25, 38], [U, V + 1]]));
-    rows.forEach(function (row, i) {
-      (i ? [-1, 1] : [1]).forEach(function (side) {
-        var front = rows[i - 1], run = [];
-        function finish() { if (run.length > 1) m.push(P.line(run)); run = []; }
-        leafPts(base, up + side * row.lean, row.L, row.W).forEach(function (p) {
-          if (front && covered(p, front, up + side * front.lean)) finish();
-          else run.push(p);
-        });
-        finish();
-        var vein = up + side * row.lean * 1.05;
-        m.push(P.line([along(base, vein, row.L * 0.62), along(base, vein, row.L * 0.86)]));
-      });
-    });
-    m.push(P.dot([U, V - 47], 1.5), P.dot([U - 14, V - 42], 1.1), P.dot([U + 14, V - 42], 1.1));
-    m.push(P.curve([[U - 27, V + 8], [U - 18, V + 5.6], [U - 8, V + 8], [U + 2, V + 5.6], [U + 12, V + 8],
-      [U + 22, V + 5.8], [U + 29, V + 7.6]]));  // water
-    return m;
-  }
-
   function halfMandala(c) {
     var P = spot(c, mid(c), true), m = [], O = [0, 0];
     function arc(r) { m.push(P.arc(O, r, -PI / 2, PI / 2)); }
@@ -962,86 +949,51 @@
     return m;
   }
 
-  function paisley(c) {
-    var P = spot(c, mid(c)), m = [], i;
-    // o: inset
-    function shape(o) {
-      var body = arcPts([31, 12], 22 - o, -0.35, -0.35 + PI * 1.42, 24);
-      var start = body[0], end = body[body.length - 1], tip = [42 - o * 0.2, -40 + o * 2.3];
-      var up = curvePts(end, [end[0] + 9, end[1] - 6.2], [24 + o * 0.6, -36 + o], tip, 14);
-      var down = curvePts(tip, [38 - o * 0.2, -26 + o * 0.6], [start[0] - 5.4, start[1] - 14.8], start, 14);
-      return body.concat(up.slice(1), down.slice(1));
-    }
-    m.push(P.line(shape(0)), P.line(shape(3.2)));
-    m.push(P.line(armPts([42, -40], -0.3, [48, -35], 4.4, 1, -1.9, 1.4, 0.4)));
-    var around = shape(-3.4);  // dots round the body and tail
-    for (i = 0; i < 25; i += 2) m.push(P.dot(around[i], 1.05));
-    for (i = 28; i < 38; i += 2) m.push(P.dot(around[i], 0.95));
-    m.push(P.ring([31, 14], 3), P.dot([31, 14], 1.1));
-    for (i = 0; i < 8; i++) m.push(P.line(petalPts(along([31, 14], i * PI / 4, 3.6), i * PI / 4, 11, 2.9)));
-    m.push(P.line(petalPts([33, -7], -1.75, 13, 2.8)), P.ring([33.5, -24], 1.8));
-    m.push(P.curve([[0, 40], [8, 41], [17, 36], [22, 32.4]]));
-    return m;
-  }
-
-  function butterfly(c) {
-    var P = spot(c, mid(c)), m = [], lean = 0.28;
-    function q(x, y) { return along(along([31, -6], lean, x), lean + PI / 2, y); }
-    m.push(P.line(leafPts(q(0, -11), PI / 2 + lean, 25, 1.9)), P.ring(q(0, -13), 2));
-    [1, -1].forEach(function (d) {
-      function wing(pts) { m.push(P.curve(pts.map(function (p) { return q(d * p[0], p[1]); }))); }
-      wing([[1, -15], [4, -23], [9, -28], [12, -27.5], [11.4, -25]]);  // antenna
-      wing([[1.8, -7], [9, -20], [20, -26], [27, -21], [25, -8], [15, 0], [1.8, -1]]);  // upper wing
-      wing([[5.5, -8], [12, -17], [19.5, -21], [23, -17.5], [21, -9], [13, -3.6], [5.5, -4.4]]);  // inner line
-      wing([[1.8, 1], [12, 3], [19, 10], [17, 20], [10, 21], [4, 13], [1.6, 6]]);  // lower wing
-      m.push(P.ring(q(d * 11.5, 12), 3.8), P.dot(q(d * 11.5, 12), 1.5));
-      m.push(P.ring(q(d * 16.5, -12.6), 3), P.dot(q(d * 11, -8), 1.1));
-      m.push(P.dot(q(d * 24.6, -14), 0.8), P.dot(q(d * 22.6, -7.6), 0.8));
-    });
-    for (var i = 0; i < 6; i++) {
-      var t = i / 6;
-      m.push(P.dot([3 + 24 * t, 48 - 22 * t - 9 * Math.sin(t * PI)], 0.8));
-    }
-    return m;
-  }
-
   // at: string position across the lane, 0 = window side, 1 = content side. look: see deal().
+  // name and post (the blog post's folder) are for the hover notes.
   var TANGLES = [
-    { draw: heartFlare, h: 116, at: 0.84, side: -1, look: 'ring' },
-    { draw: heartsUpDown, h: 120, at: 0.84, side: -1, look: 'ring' },
-    { draw: kinari4, h: 122, at: 0.84, side: -1, look: 'ring' },
+    { draw: heartFlare, h: 116, at: 0.84, side: -1, look: 'ring', name: 'Heart Flare', post: 'heart-flare-tangle' },
+    { draw: heartsUpDown, h: 120, at: 0.84, side: -1, look: 'ring', name: 'Hearts Up & Down', post: 'hearts-up-and-down-tangle' },
+    { draw: kinari4, h: 122, at: 0.84, side: -1, look: 'ring', name: 'Kinari-4', post: 'kinari-4-tangle' },
     { draw: halfMandala, h: 112, at: 0.84, side: -1, look: 'ring' },
-    { draw: kinari1, h: 108, at: 0.84, side: -1, look: 'ribbon' },
-    { draw: kinari3, h: 108, at: 0.84, side: -1, look: 'ribbon' },
-    { draw: beadlines, h: 124, at: 0.5, side: -1, look: 'ribbon' },
-    { draw: worthwhile, h: 122, at: 0.84, side: -1, look: 'block' },
-    { draw: florile, h: 118, at: 0.84, side: -1, look: 'block' },
-    { draw: pokett, h: 78, at: 0.84, side: -1, look: 'block' },
-    { draw: tipple, h: 124, at: 0.78, side: -1, look: 'block' },
-    { draw: spySpring, h: 112, at: 0.84, side: -1, look: 'curl' },
-    { draw: mooka, h: 108, at: 0.84, side: -1, look: 'curl' },
-    { draw: fescu, h: 112, at: 0.84, side: -1, look: 'curl' },
-    { draw: printemp, h: 104, at: 0.78, side: -1, look: 'curl' },
-    { draw: pokeleaf, h: 112, at: 0.84, side: -1, look: 'plant' },
-    { draw: pokeroot, h: 112, at: 0.84, side: -1, look: 'plant' },
-    { draw: flux, h: 108, at: 0.84, side: -1, look: 'plant' },
+    { draw: kinari1, h: 108, at: 0.84, side: -1, look: 'ribbon', name: 'Kinari-1', post: 'kinari-1-border-frame-tangle' },
+    { draw: kinari3, h: 108, at: 0.84, side: -1, look: 'ribbon', name: 'Kinari-3', post: 'kinari-3-border-frame-tangle' },
+    { draw: beadlines, h: 124, at: 0.5, side: -1, look: 'ribbon', name: 'Beadlines' },
+    { draw: worthwhile, h: 122, at: 0.84, side: -1, look: 'block', name: 'Worthwhile', post: 'worthwhile-tangle' },
+    { draw: florile, h: 118, at: 0.84, side: -1, look: 'block', name: 'Florile', post: 'florile-tangle' },
+    { draw: pokett, h: 78, at: 0.84, side: -1, look: 'block', name: 'Pokett', post: 'pokett-and-patakka-1-tangles' },
+    { draw: tipple, h: 124, at: 0.78, side: -1, look: 'block', name: 'Tipple' },
+    { draw: spySpring, h: 112, at: 0.84, side: -1, look: 'curl', name: 'Spy-Spring', post: 'spy-spring-tangle' },
+    { draw: mooka, h: 108, at: 0.84, side: -1, look: 'curl', name: 'Mooka' },
+    { draw: fescu, h: 112, at: 0.84, side: -1, look: 'curl', name: 'Fescu' },
+    { draw: printemp, h: 104, at: 0.78, side: -1, look: 'curl', name: 'Printemp' },
+    { draw: pokeleaf, h: 112, at: 0.84, side: -1, look: 'plant', name: 'Pokeleaf' },
+    { draw: pokeroot, h: 112, at: 0.84, side: -1, look: 'plant', name: 'Pokeroot' },
+    { draw: flux, h: 108, at: 0.84, side: -1, look: 'plant', name: 'Flux' },
     { draw: leaves, h: 118, at: 0.8, side: -1, look: 'plant' },
-    { draw: lotus, h: 104, at: 0.84, side: -1, look: 'plant' },
-    { draw: zowlyn, h: 84, at: 0.84, side: -1, look: 'figure' },
-    { draw: kinari2, h: 104, at: 0.84, side: -1, look: 'figure' },
-    { draw: butterfly, h: 100, at: 0.84, side: -1, look: 'figure' },
-    { draw: pataaka, h: 112, at: 0.84, side: -1, look: 'figure' },
-    { draw: paisley, h: 92, at: 0.84, side: -1, look: 'figure' }
+    { draw: zowlyn, h: 84, at: 0.84, side: -1, look: 'figure', name: 'Zowlyn', post: 'kinari-5-zowlyn-tangle' },
+    { draw: kinari2, h: 104, at: 0.84, side: -1, look: 'figure', name: 'Kinari-2 Hourglass', post: 'kinari-2-hourglass-border-frame-tangle' },
+    { draw: pataaka, h: 112, at: 0.84, side: -1, look: 'figure', name: 'Patakka 1', post: 'pokett-and-patakka-1-tangles' }
   ];
 
+  function postOf(kind) {
+    return kind.post && '/blog/' + kind.post + '/';
+  }
+
+  function onOwnPost(kind) {
+    return postOf(kind) === location.pathname;
+  }
+
   // Same shuffled order for the whole page, each set starts at a different point in it.
+  // A tangle's own post always starts with that tangle.
   function deal() {
     var rand = randomFrom(hash(location.pathname)), out = shuffled(rand);
     // retry if two with the same look end up together (the list wraps)
     function clash(k, i) { return k.look === out[(i + 1) % out.length].look; }
     for (var tries = 0; tries < 50 && out.some(clash); tries++) out = shuffled(rand);
     var start = Math.round(set * TANGLES.length / SETS);
-    return out.slice(start).concat(out.slice(0, start));
+    out = out.slice(start).concat(out.slice(0, start));
+    return TANGLES.filter(onOwnPost).concat(out.filter(function (k) { return !onOwnPost(k); }));
   }
 
   function shuffled(rand) {
@@ -1140,6 +1092,7 @@
       });
     }
     return {
+      mainTop: box.top + window.scrollY, pageHeight: document.documentElement.scrollHeight,
       width: box.width, height: box.height, left: left, right: right, free: free, sections: sections,
       items: items, contentRight: contentRight
     };
@@ -1206,14 +1159,31 @@
 
   /* Drawing */
 
+  // Height of the first thing that moved since the last build, Infinity if nothing did.
+  // Everything above it stays as it was drawn.
+  function changedFrom(m) {
+    var was = drawn && drawn.m, y = Infinity;
+    if (!was || ['width', 'left', 'right', 'contentRight'].some(function (k) { return Math.abs(m[k] - was[k]) > 0.5; })) return 0;
+    for (var i = 0; i < Math.max(m.items.length, was.items.length); i++) {
+      var a = was.items[i], b = m.items[i];
+      if (a && b && a.el === b.el && ['left', 'right', 'top', 'bottom'].every(function (k) { return Math.abs(a[k] - b[k]) < 0.6; })) continue;
+      y = Math.min(y, a ? a.top : y, b ? b.top : y);
+    }
+    return y;
+  }
+
   // One per section: the next tangle that fits and doesn't match the one above.
-  function placeTangles(m, s, startY, endLimit) {
-    var anchors = [], lastBottom = startY + 30, deck = deal(), laneW = m.right - m.left;
+  function placeTangles(m, s, startY, endLimit, kept) {
+    var anchors = kept.slice(), last = kept[kept.length - 1], laneW = m.right - m.left;
+    var lastBottom = last ? last.y + last.h : startY + 30;
+    var deck = deal().filter(function (kind) { return !kept.some(function (a) { return a.kind === kind; }); });
     m.sections.forEach(function (sec) {
+      if (kept.some(function (a) { return a.y >= sec.top && a.y < sec.bottom; })) return;
       var above = anchors[anchors.length - 1];
       var want = Math.max(sec.top + clamp(sec.pad * 0.5, 22, 60), lastBottom + 150);
       if (!deck.length) deck = deal();
       for (var d = 0; d < deck.length; d++) {
+        if (d && !anchors.length && onOwnPost(deck[0])) return;
         var kind = deck[d], h = kind.h * s;
         if (above && kind.look === above.kind.look) continue;
         for (var i = 0; i < m.free.length; i++) {
@@ -1233,7 +1203,8 @@
   }
 
   // y: pen height that starts the inking. Marks can also set pencil: true and after (a pause).
-  function inked(y, marks, parent) {
+  // from: pen height where the drawing starts
+  function inked(from, marks, parent) {
     var group = node('g', { 'class': 'np-string-tangle' }, parent);
     var items = [], clock = 0, end = 0;
     marks.forEach(function (mk) {
@@ -1241,22 +1212,36 @@
         var look = mk.pencil ? 'np-string-pencil-dot' : 'np-string-ink-dot';
         var dot = mk.fill ? node('path', { 'class': look, d: mk.fill }, group) :
           node('circle', { 'class': look, cx: n1(mk.dot[0]), cy: n1(mk.dot[1]), r: n1(mk.dot[2]) }, group);
-        items.push({ el: dot, dot: true, delay: clock, dur: 0.3 });
+        items.push({ el: dot, dot: true, p: 0, delay: clock, dur: 0.3 });
         end = Math.max(end, clock + 0.3);
         clock += 0.05 + (mk.after || 0);
       } else {
         var p = node('path', { 'class': mk.pencil ? 'np-string-pencil np-string-sketch' : 'np-string-ink', d: mk.d }, group);
-        var plen = p.getTotalLength(), dur = clamp(plen / INK_SPEED, 0.12, 0.75);
+        var plen = lengthOf(mk.d), dur = clamp(plen / INK_SPEED, 0.12, 0.75);
         p.style.strokeDasharray = n1(plen + 1) + ' ' + n1(plen + 2);
         p.style.strokeDashoffset = n1(plen + 1);
-        items.push({ el: p, len: plen, dur: dur, delay: clock });
+        items.push({ el: p, len: plen, p: 0, dur: dur, delay: clock });
         end = Math.max(end, clock + dur);
         clock += dur * 0.62 + (mk.after || 0);
       }
     });
     var quicker = Math.min(1, INK_LONGEST / end);
     items.forEach(function (it) { it.delay *= quicker; it.dur *= quicker; });
-    return { y: y, items: items, end: end * quicker, on: false, clock: 0 };
+    return { from: from, el: group, items: items, end: end * quicker, clock: 0 };
+  }
+
+  // Start late enough that the line has already reached every stroke that touches it.
+  function startAtJoins(t, marks, at) {
+    var first = null;
+    marks.forEach(function (mk, k) {
+      var it = t.items[k];
+      (mk.dot ? [mk.dot] : pointsOf(mk.d || mk.fill)).forEach(function (p) {
+        if (Math.abs(p[0] - at(p[1]).x) > 4) return;
+        first = first || it;
+        t.from = Math.max(t.from, p[1] - (it === first ? 0 : INK_TRAVEL * it.delay / t.end));
+      });
+    });
+    return t;
   }
 
   function pageEffects(m, at, onString, marginBusy) {
@@ -1337,15 +1322,39 @@
     return out;
   }
 
+  // Hover notes. Hidden from screen readers and the tab order, the posts are linked from the blog.
+  function addNotes(m, anchors, tangles) {
+    function add(parent, tag, cls) {
+      var el = parent.appendChild(document.createElement(tag));
+      if (cls) el.className = cls;
+      return el;
+    }
+    function place(el, box) { for (var k in box) el.style[k] = n1(box[k]) + 'px'; }
+    if (notes) notes.remove();
+    notes = add(main, 'div', 'np-string-notes');
+    notes.setAttribute('aria-hidden', 'true');
+    var width = Math.min(m.right + CONTENT_GAP - 14, NOTE_WIDTH);
+    var boxes = anchors.map(function (a, k) { return tangles[k].el.getBBox(); });
+    anchors.forEach(function (a, k) {
+      if (!a.kind.name) return;
+      var url = postOf(a.kind), linked = url && !onOwnPost(a.kind);
+      var b = boxes[k];
+      var area = tangles[k].area = add(notes, linked ? 'a' : 'span', 'np-string-area');
+      if (linked) { area.href = url; area.tabIndex = -1; }
+      place(area, { left: b.x, top: b.y, width: b.width, height: b.height + 5 });
+      var note = add(area, 'span', 'np-string-note');
+      var left = clamp(b.x + b.width / 2 - width / 2, 6, m.right + CONTENT_GAP - 8 - width);
+      place(note, { left: left - b.x, width: width });
+      add(note, 'b').textContent = a.kind.name;
+      if (linked) add(note, 'u').textContent = 'See the steps';
+    });
+  }
+
   function build() {
     var m = measure();
     if (!m) { teardown(); return; }
-    // nothing moved
-    var now = [m.width, m.height, m.left, m.right, m.contentRight].concat(m.items.map(function (it) {
-      return [it.left, it.right, it.top, it.bottom].map(Math.round);
-    })).join();
-    if (geo && now === layout) return;
-    layout = now;
+    var changed = changedFrom(m);
+    if (geo && changed === Infinity && Math.abs(m.height - drawn.m.height) < 1) return;
     var rand = randomFrom(seed);
     var laneW = m.right - m.left;
     var s = clamp(laneW / 84, 0.95, 1.3);
@@ -1363,7 +1372,10 @@
     if (startY === null || endY - startY < 400) { teardown(); return; }
     var endClear = bloom ? bloomR : 0;
 
-    var anchors = placeTangles(m, s, startY, endY - 40 - endClear);
+    var endLimit = endY - 40 - endClear;
+    var anchors = placeTangles(m, s, startY, endLimit, !drawn ? [] : drawn.anchors.filter(function (a) {
+      return a.y + a.h <= Math.min(changed - CLEAR - 10, endLimit);
+    }));
 
     var f1 = 250 + rand() * 90, f2 = 105 + rand() * 40, p1 = rand() * 6.3, p2 = rand() * 6.3;
     var sway = Math.min(laneW * 0.24, 22);
@@ -1377,7 +1389,8 @@
     }
 
     // loops above section breaks
-    var la = 1.65 * s, lb = 11 * s, loopH = PI * 2 * la, loops = [];
+    var la = 1.65 * s, lb = 11 * s, loopH = PI * 2 * la;
+    var loops = !drawn ? [] : drawn.loops.filter(function (lp) { return lp.y + loopH + lb + 14 <= Math.min(changed, endY - 140 - endClear); });
     function clearOf(y0, y1) {
       if (y0 < startY + 120 || y1 > endY - 140 - endClear) return false;
       if (!m.free.some(function (f) { return f[0] + 14 <= y0 && y1 <= f[1] - 14; })) return false;
@@ -1385,7 +1398,7 @@
       return anchors.every(function (a) { return y1 < a.y - 50 || y0 > a.y + a.h + 50; });
     }
     m.sections.forEach(function (sec, k) {
-      if (!k) return;
+      if (!k || drawn && sec.top <= changed) return;
       for (var y0 = sec.top - 70; y0 > sec.top - 320; y0 -= 12) {
         if (!clearOf(y0 - lb - 12, y0 + loopH + lb)) continue;
         var x0 = xAt(y0), roomR = m.right + 8 - x0, roomL = x0 - (m.left - 4);
@@ -1410,9 +1423,9 @@
       pts.push([xAt(y), y]);
     }
     pts.push([xAt(endY), endY]);
-    var grain = [], gx = 0, gy = 0;
+    var grain = [], gx = 0, gy = 0, wobble = randomFrom(seed + 15485863);
     pts.forEach(function (p, i) {
-      if (!p[2]) { gx = (rand() - 0.5) * 1.4; gy = i && i < pts.length - 1 ? (rand() - 0.5) * 3 : 0; }
+      if (!p[2]) { gx = (wobble() - 0.5) * 1.4; gy = i && i < pts.length - 1 ? (wobble() - 0.5) * 3 : 0; }
       grain.push([p[0] + gx, p[1] + gy]);  // one offset for a whole loop
     });
 
@@ -1421,6 +1434,7 @@
       main.appendChild(svg);
     }
     while (svg.firstChild) svg.removeChild(svg.firstChild);
+    var before = geo ? geo.tangles : [];
     var W = Math.ceil(m.width);
     svg.setAttribute('width', W);
     svg.setAttribute('height', Math.ceil(m.height));
@@ -1440,15 +1454,20 @@
       var whole = m.free.some(function (f) { return f[0] <= yTop && yEnd <= f[1]; });
       var some = whole || m.free.some(function (f) { return f[0] < yEnd && yTop < f[1]; });
       var strokes = [[pts, 'np-string-pencil np-string-line'], [grain, 'np-string-pencil np-string-grain np-string-line']].map(function (g) {
-        var el = node('path', { 'class': g[1], d: smooth(g[0], i0, i1) }, layer), l = el.getTotalLength();
+        var el = node('path', { 'class': g[1], d: smooth(g[0], i0, i1) }, some ? layer : null);
         if (!whole) el.setAttribute('clip-path', 'url(#np-string-clip)');
-        if (!some) el.remove();
-        el.style.strokeDasharray = n1(l + 1) + ' ' + n1(l + 2);
-        return { el: el, len: l };
+        return { el: el };
       });
-      line.push({ from: total, len: strokes[0].len, strokes: strokes, shown: -1 });
-      total += strokes[0].len;
+      line.push({ strokes: strokes, shown: -1 });
     }
+    // read them all before changing any, so the page is only laid out once
+    line.forEach(function (pc) { pc.strokes.forEach(function (st) { st.len = st.el.getTotalLength(); }); });
+    line.forEach(function (pc) {
+      pc.from = total;
+      pc.len = pc.strokes[0].len;
+      total += pc.len;
+      pc.strokes.forEach(function (st) { st.el.style.strokeDasharray = n1(st.len + 1) + ' ' + n1(st.len + 2); });
+    });
     var startDot = node('circle', { 'class': 'np-string-dot', cx: n1(pts[0][0]), cy: n1(pts[0][1]), r: 1.9 }, layer);
     var last = pts[pts.length - 1];
     var endDot = node('circle', { 'class': 'np-string-dot', cx: n1(last[0]), cy: n1(last[1]), r: 1.9 }, layer);
@@ -1486,8 +1505,10 @@
         left: m.left - 6, right: m.right + 4,
         room: a.kind.side < 0 ? a.x - (m.left - 6) : (m.right + 4) - a.x
       };
-      return inked(a.y - 6, a.kind.draw(c), layer);
+      var marks = a.kind.draw(c);
+      return startAtJoins(inked(a.y, marks, layer), marks, at);
     });
+    addNotes(m, anchors, tangles);
     // bubbles off each loop
     loops.forEach(function (lp, k) {
       var r2 = randomFrom(seed + 31337 * (k + 1)), marks = [];
@@ -1503,7 +1524,7 @@
       var room = Math.min(last[0] - (m.left - 6), m.right + 10 - last[0]) - r0 - 4;
       if (room >= 9) {
         var inFrom = at(endY - 16);
-        tangles.push(inked(endY - 2, flower({
+        tangles.push(inked(endY, flower({
           x: last[0], y: last[1], r0: r0, L: Math.min(petal, room), s: s,
           gap: Math.atan2(inFrom.y - last[1], inFrom.x - last[0]), rand: randomFrom(seed + 104729)
         }), layer));
@@ -1520,20 +1541,26 @@
         (bloom && y1 > endY - bloomR - 14);
     }
     tangles = tangles.concat(pageEffects(m, at, onString, marginBusy));
+    anchors.forEach(function (a, k) { tangles[k].kind = a.kind; });
+    drawn = { m: m, anchors: anchors, loops: loops };
 
     geo = {
-      mainTop: main.getBoundingClientRect().top + window.scrollY,
-      pageHeight: document.documentElement.scrollHeight,
+      mainTop: m.mainTop, pageHeight: m.pageHeight,
       line: line, total: total, startDot: startDot, endDot: endDot,
-      startY: startY, endY: endY, tangles: tangles, L: L, index: index
+      startY: startY, endY: endY, tangles: tangles, L: L, index: index,
+      // past the end of the line if a drawing needs it to finish
+      penEnd: 1 + tangles.reduce(function (y, t) { return Math.max(y, t.from + INK_TRAVEL); }, endY)
     };
-    paint(false);
+    resume(before);
   }
 
   function teardown() {
     if (svg) svg.remove();
+    if (notes) notes.remove();
     svg = null;
+    notes = null;
     geo = null;
+    drawn = null;
   }
 
   /* Scrolling */
@@ -1541,6 +1568,7 @@
   // Only touches strokes that changed, to keep scrolling smooth.
   function inkTo(t, clock) {
     t.clock = clock;
+    if (t.area) t.area.classList.toggle('is-on', clock > t.end / 2);
     t.items.forEach(function (it) {
       var p = clamp((clock - it.delay) / it.dur, 0, 1);
       if (p === it.p) return;
@@ -1550,20 +1578,24 @@
     });
   }
 
-  // Returns true while anything is part-way.
+  // How much of a drawing the pen allows, so it can stop half-drawn.
+  function goalOf(t) {
+    return t.end * clamp((drawnY - t.from) / INK_TRAVEL, 0, 1);
+  }
+
+  // Draws towards the goal over time, but never shows more than it. Returns true if there's more to draw.
   function inkOn(dt) {
     var more = false;
     geo.tangles.forEach(function (t) {
-      var goal = t.on ? t.end : 0;
+      var goal = goalOf(t);
       if (t.clock === goal) return;
-      inkTo(t, t.on ? Math.min(goal, t.clock + dt) : Math.max(goal, t.clock - dt * RUB_OUT));
-      if (t.clock !== goal) more = true;
+      inkTo(t, Math.min(goal, t.clock + dt));
+      if (t.clock < goal) more = true;
     });
     return more;
   }
 
-  function paint(animate) {
-    if (!geo) return;
+  function drawLine() {
     var i = geo.index(drawnY);
     var len = i < 0 ? 0 : (drawnY >= geo.endY ? geo.total : geo.L[i]);
     geo.line.forEach(function (pc) {
@@ -1574,13 +1606,24 @@
     });
     geo.startDot.classList.toggle('is-on', drawnY >= geo.startY);
     geo.endDot.classList.toggle('is-on', drawnY >= geo.endY);
-    // only animate near the pen
-    var near = window.innerHeight * 0.5;
+  }
+
+  // Straight to the pen, no animation.
+  function snap() {
+    if (!geo) return;
+    drawLine();
+    geo.tangles.forEach(function (t) { inkTo(t, goalOf(t)); });
+  }
+
+  // After a rebuild, carry on from where each drawing was. New ones in view get inked, not popped in.
+  function resume(before) {
+    snap();
     geo.tangles.forEach(function (t) {
-      if (!t.on && drawnY >= t.y) t.on = true;
-      else if (t.on && drawnY < t.y - 4) t.on = false;
-      else if (animate) return;
-      if (!animate || Math.abs(t.y - drawnY) >= near) inkTo(t, t.on ? t.end : 0);
+      var old = before.filter(function (b) {
+        return t.kind ? b.kind === t.kind : !b.kind && Math.abs(b.from - t.from) < 4 && b.items.length === t.items.length;
+      })[0];
+      if (old) inkTo(t, Math.min(goalOf(t), t.end * old.clock / old.end));
+      else if (before.length && drawnY - t.from < window.innerHeight) inkTo(t, 0);
     });
   }
 
@@ -1590,7 +1633,7 @@
     // catch up over the last half screen, so the line is finished at the bottom of the page
     var k = clamp((y - (geo.pageHeight - vh * 1.5)) / (vh * 0.5 - 6), 0, 1);
     k = k * k * (3 - 2 * k);
-    return clamp(pen + Math.max(0, geo.endY + 1 - pen) * k, geo.startY - 1, geo.endY + 1);
+    return clamp(pen + Math.max(0, geo.penEnd - pen) * k, geo.startY - 1, geo.penEnd);
   }
 
   function step(now) {
@@ -1602,7 +1645,7 @@
     if (moving) {
       var move = Math.min(size, Math.max(size * (1 - Math.exp(-dt * 5)), 90 * dt), PEN_SPEED * dt);
       drawnY += gap > 0 ? move : -move;
-      paint(true);
+      drawLine();
     }
     if (inkOn(dt) || moving) frame = requestAnimationFrame(step);
   }
@@ -1614,9 +1657,10 @@
     var far = window.innerHeight * 1.3;
     if (Math.abs(target - drawnY) > far) {
       drawnY = target + (target > drawnY ? -1 : 1) * window.innerHeight * 0.6;
-      paint(false);
+      snap();
     }
-    if (!frame && Math.abs(target - drawnY) > 0.3) {
+    var inking = geo.tangles.some(function (t) { return t.clock !== goalOf(t); });
+    if (!frame && (inking || Math.abs(target - drawnY) > 0.3)) {
       lastTime = performance.now();
       frame = requestAnimationFrame(step);
     }
@@ -1624,7 +1668,7 @@
 
   function showAll() {
     drawnY = target = Infinity;
-    paint(false);
+    snap();
   }
 
   /* Start */
@@ -1635,7 +1679,7 @@
     pending = setTimeout(function () {
       build();
       if (still.matches) showAll();
-      else { paint(false); follow(); }
+      else follow();
     }, 180);
   }
 

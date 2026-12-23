@@ -192,6 +192,7 @@ lastmod = {}  # page path -> date, for the sitemap (only posts have a real date)
 ASSET_VERSION = hashlib.sha1(b"".join(
     open(os.path.join(ROOT, "static", "assets", p), "rb").read()
     for p in ("css/bootstrap.min.css", "css/site.css", "css/styles.css", "js/site.js", "js/string.js"))).hexdigest()[:8]
+STRING_JS = f"/assets/js/string.js?v={ASSET_VERSION}"
 
 
 def section_of(path):
@@ -221,9 +222,10 @@ def render(path, title, description, content, image=None, og_type="website", scr
         "og_type": og_type,
         "content": content,
         # js/string.js; `string: false` in front matter turns it off
-        "main_attrs": " data-np-string" if string else "",
-        "scripts": scripts + (f'\n<script src="/assets/js/string.js?v={ASSET_VERSION}" defer fetchpriority="high"></script>' if string else ""),
-        "head_extra": ('\t<meta name="robots" content="noindex">\n' if noindex else "") + head_extra,
+        "main_attrs": f' data-np-string="{STRING_JS}"' if string else "",
+        "scripts": scripts,
+        "head_extra": ('\t<meta name="robots" content="noindex">\n' if noindex else "") + head_extra +
+            (f'\t<link rel="preload" href="{STRING_JS}" as="script" media="(min-width: 700px)">\n' if string else ""),
         "artwork_menu": ARTWORK_MENU,
         "year": str(datetime.date.today().year),
         "asset_version": ASSET_VERSION,
@@ -261,6 +263,19 @@ def picture_shape(src):
     return _shapes[src]
 
 
+def shown_at(widest, below=0, gutter=24):
+    """A photo's `sizes`: `widest` px, or the screen less a gutter on small ones. webp_copies() makes copies to match."""
+    return f'sizes="(max-width: {below or widest + gutter}px) calc(100vw - {gutter}px), {widest}px"'
+
+
+def size_post_photos(body):
+    def one(m):
+        zoom, src = m.group(1), m.group(2)
+        w, h = picture_shape(src) or (1, 1)
+        return m.group(0)[:-1] + " " + shown_at(min(560, 640 * w // h) if zoom else 756) + ">"  # as in site.css
+    return re.sub(r'(<a class="np-zoom"[^>]*>)?<img\b[^>]*?\ssrc="(/[^"]+\.jpe?g)"[^>]*(?<!/)>', one, body)
+
+
 def lazy_images(content, keep=2):
     n = [0]
     def one(m):
@@ -270,7 +285,12 @@ def lazy_images(content, keep=2):
             src = re.search(r'\ssrc="([^"]+)"', tag)
             shape = picture_shape(src.group(1)) if src else None
             if shape:
-                tag = tag[:4] + f' style="aspect-ratio: auto {shape[0]} / {shape[1]}"' + tag[4:]
+                w, h = shape
+                size = f' width="{w}" height="{h}"' if "img-fluid" in tag else ""
+                auto = "" if "sizes=" in tag else "auto "  # copies round their height, which would nudge the page
+                tag = tag[:4] + f'{size} style="--w: {w}; --h: {h}; aspect-ratio: {auto}{w} / {h}"' + tag[4:]
+        if n[0] == 1 and "sizes=" in tag and "fetchpriority=" not in tag:  # a post or gallery opens with this one
+            return tag[:4] + ' fetchpriority="high"' + tag[4:]
         if n[0] <= keep or "loading=" in tag:
             return tag
         return tag[:4] + ' loading="lazy" decoding="async"' + tag[4:]
@@ -475,7 +495,7 @@ def post_meta(p):
 
 def post_card(p):
     return f"""			<article class="np-post-row">
-				<a class="np-post-thumb" href="{p["path"]}" tabindex="-1" aria-hidden="true"><img src="{esc(p.get("image", DEFAULT_IMAGE))}" alt="" loading="lazy"></a>
+				<a class="np-post-thumb" href="{p["path"]}" tabindex="-1" aria-hidden="true"><img src="{esc(p.get("image", DEFAULT_IMAGE))}" alt="" {shown_at(280, 767)}></a>
 				<div>
 					{post_meta(p)}
 					<h2 class="np-post-title"><a href="{p["path"]}">{esc(p["title"])}</a></h2>
@@ -540,7 +560,7 @@ def build_blog():
 			<h1 class="np-post-h1">{esc(p["title"])}</h1>
 		</header>
 		<div class="np-post-body">
-{p["body"]}
+{size_post_photos(p["body"])}
 		</div>
 		<aside class="np-author">
 			<img src="/assets/images/media/user-profile.jpg" alt="" width="64" height="64" loading="lazy">
@@ -664,11 +684,12 @@ def shrink_large_photos():
 
 
 WEBP_CACHE = os.path.join(ROOT, ".webp-cache")
+COPY_WIDTHS = (400, 560, 740, 1120)  # 1120 is 560 on a 2x screen
 
 
-def webp_for_pngs():
-    """Give each PNG picture in the pages a lossless WebP copy: the same pixels, usually about a
-    third smaller. Pages get a <picture>, so a browser without WebP still loads the PNG."""
+def webp_copies():
+    """PNGs get a lossless WebP copy. Photos that say how wide they're shown (`sizes`) get smaller
+    copies too, and the original stays the choice for sharp screens that can use all of it."""
     if Image is None:
         return
     try:
@@ -680,24 +701,31 @@ def webp_for_pngs():
     os.makedirs(WEBP_CACHE, exist_ok=True)
     made, used = {}, set()
 
-    def webp(src):
-        if src in made:
-            return made[src]
-        made[src] = None
+    def webp(src, width=None):
+        if (src, width) in made:
+            return made[src, width]
+        made[src, width] = None
         path = site_file(src)
         if not os.path.isfile(path):
             return None
         data = open(path, "rb").read()
-        key = hashlib.sha1(data + b"|webp-lossless-v1").hexdigest()
+        key = hashlib.sha1(data + (f"|webp-{width}-v1" if width else "|webp-lossless-v1").encode()).hexdigest()
         cached, skip = os.path.join(WEBP_CACHE, key + ".webp"), os.path.join(WEBP_CACHE, key + ".none")
         used.update((os.path.basename(cached), os.path.basename(skip)))
         if not os.path.exists(cached) and not os.path.exists(skip):
             try:
                 with Image.open(path) as im:
                     im.load()
+                    profile = im.info.get("icc_profile", b"") if width and im.mode == "RGB" else b""
+                    if width:
+                        im = ImageOps.exif_transpose(im)
                     if im.mode not in ("RGB", "RGBA"):
                         im = im.convert("RGBA" if "transparency" in im.info or im.mode in ("LA", "PA") else "RGB")
-                    im.save(cached, "WEBP", lossless=True, quality=100, method=6, exact=True)
+                    if width:
+                        im = im.resize((width, round(im.height * width / im.width)), Image.LANCZOS)
+                        im.save(cached, "WEBP", quality=90, method=6, icc_profile=profile)
+                    else:
+                        im.save(cached, "WEBP", lossless=True, quality=100, method=6, exact=True)
                 if os.path.getsize(cached) > len(data) * 0.9:
                     os.remove(cached)
                     open(skip, "w").close()
@@ -706,9 +734,9 @@ def webp_for_pngs():
                 return None
         if not os.path.exists(cached):
             return None
-        out = src[:-4] + ".webp"
+        out = os.path.splitext(src)[0] + (f"-{width}.webp" if width else ".webp")
         shutil.copyfile(cached, site_file(out))
-        made[src] = out
+        made[src, width] = out
         return out
 
     def picture(m):
@@ -716,24 +744,30 @@ def webp_for_pngs():
         w = webp(m.group(1))
         return f'<picture><source srcset="{w}" type="image/webp">{tag}</picture>' if w else tag
 
-    saved = 0
+    def photo(m):
+        tag, src, sizes = m.group(1) + m.group(4), m.group(2), m.group(3)
+        full = (picture_shape(src) or (0, 0))[0]
+        copies = [(webp(src, w), w) for w in COPY_WIDTHS if w < full * 0.9]
+        copies = [f"{url} {w}w" for url, w in copies if url]
+        if not copies:
+            return tag
+        # the JPEG is only listed for browsers that read WebP, and they read JPEG as well
+        return f'<picture><source srcset="{", ".join(copies)}, {src} {full}w" {sizes} type="image/webp">{tag}</picture>'
+
     for dirpath, _, files in os.walk(OUT):
         for name in files:
             if not name.endswith(".html"):
                 continue
             path = os.path.join(dirpath, name)
             t = open(path, encoding="utf-8").read()
-            new = re.sub(r'<img\b[^>]*?\ssrc="(/[^"?#]+\.png)"[^>]*>', picture, t)
+            new = re.sub(r'(<img\b[^>]*?\ssrc="(/[^"?#]+\.jpe?g)"[^>]*?) (sizes="[^"]+")([^>]*>)', photo, t)
+            new = re.sub(r'<img\b[^>]*?\ssrc="(/[^"?#]+\.png)"[^>]*>', picture, new)
             if new != t:
                 open(path, "w", encoding="utf-8", newline="\n").write(new)
-    for src, out in made.items():
-        if out:
-            saved += os.path.getsize(site_file(src)) - os.path.getsize(site_file(out))
     for name in os.listdir(WEBP_CACHE):
         if name not in used:
             os.remove(os.path.join(WEBP_CACHE, name))
-    if saved:
-        print(f"{sum(1 for o in made.values() if o)} PNG pictures also served as WebP, {saved // 1024} KB lighter")
+    print(f"{sum(1 for out in made.values() if out)} WebP copies of pictures")
 
 
 def thumb_for(item):
@@ -798,7 +832,8 @@ def build_galleries():
         for i, it in enumerate(g["items"], 1):
             thumb_for(it)
             title, cap, video = it.get("title", ""), it.get("caption", ""), it.get("video", "")
-            size = f' width="{it["width"]}" height="{it["height"]}"' if it.get("width") and it.get("height") else ""
+            size = (f' width="{it["width"]}" height="{it["height"]}" style="aspect-ratio: {it["width"]} / {it["height"]}"'
+                    if it.get("width") and it.get("height") else "")
             alt = title or f'{g["title"]} artwork by Nidhi Prakash, {i}'
             lightbox_caption = " - ".join(filter(None, [title, cap]))
             text = ""
@@ -806,7 +841,7 @@ def build_galleries():
                 text = "<figcaption>" + (f"<strong>{esc(title)}</strong>" if title else "") + (esc(cap) if cap else "") + (
                     f'<a class="np-video" href="{esc(video)}" target="_blank" rel="noopener noreferrer">Watch the video</a>' if video else "") + "</figcaption>"
             figs.append(f'\t\t\t<figure><a href="{esc(it["image"])}" data-fancybox="{g["slug"]}" data-caption="{esc(lightbox_caption)}">'
-                        f'<img src="{esc(it["thumb"])}"{size} alt="{esc(alt)}" loading="lazy"></a>{text}</figure>')
+                        f'<img src="{esc(it["thumb"])}"{size} alt="{esc(alt)}" {shown_at(356, 575, 44)}></a>{text}</figure>')
         intro = "".join(f"<p>{esc(p)}</p>" for p in g.get("intro", []))
         lead = esc(g.get("description", ""))
         content = f"""<section class="np-page">
@@ -833,7 +868,7 @@ def build_galleries():
                g.get("description") or f'{g["title"]} artwork by Nidhi Prakash.', content, image=cover.get("image"))
         for old in g.get("redirect_from", []):
             redirects.append((old, path))
-        cards.append(f'<a class="np-card" href="{path}"><img src="{esc(cover.get("thumb", DEFAULT_IMAGE))}" alt="" loading="lazy">'
+        cards.append(f'<a class="np-card" href="{path}"><img src="{esc(cover.get("thumb", DEFAULT_IMAGE))}" alt="" {shown_at(354, 767, 21)}>'
                      f'<div><h2>{esc(g["title"])}</h2><p>{len(g["items"])} pieces</p></div></a>')
     content = f"""<section class="np-page">
 	<div class="container">
@@ -940,7 +975,8 @@ def apply_base():
                 continue
             path = os.path.join(dirpath, name)
             t = open(path, encoding="utf-8").read()
-            t = re.sub(r"""(\s(?:href|src|srcset|action)=["'])/(?!/)""", lambda m: m.group(1) + BASE + "/", t)
+            t = re.sub(r"""(\s(?:href|src|srcset|action|data-np-string)=["'])/(?!/)""", lambda m: m.group(1) + BASE + "/", t)
+            t = re.sub(r'\ssrcset="[^"]*"', lambda m: m.group(0).replace(", /", f", {BASE}/"), t)
             t = re.sub(r'(http-equiv="refresh" content="0; url=)/(?!/)', lambda m: m.group(1) + BASE + "/", t)
             t = re.sub(r'location\.replace\("/(?!/)', lambda m: 'location.replace("' + BASE + "/", t)
             open(path, "w", encoding="utf-8", newline="\n").write(t)
@@ -955,7 +991,7 @@ def build():
     posts = build_blog()
     build_galleries()
     build_extras()
-    webp_for_pngs()
+    webp_copies()
     apply_base()
     print(f"Built {len(written)} pages ({len(posts)} blog posts, {len(GALLERIES)} galleries) into site/")
 

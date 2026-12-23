@@ -71,7 +71,9 @@ while q:
     if "html" not in ctype:
         continue
     text = body.decode("utf-8", "replace")
-    for attr, ref in re.findall(r'(href|src)="([^"]+)"', text):
+    refs = re.findall(r'(href|src|data-np-string)="([^"]+)"', text)
+    refs += [("src", ref.split()[0]) for srcset in re.findall(r'srcset="([^"]+)"', text) for ref in srcset.split(", ")]
+    for attr, ref in refs:
         ref = ref.split("#")[0]
         if not ref or ref.startswith(("http", "mailto:", "tel:", "javascript:", "data:")):
             continue

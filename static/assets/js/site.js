@@ -84,7 +84,7 @@
       prev.addEventListener('click', function () { go(-1); });
       next.addEventListener('click', function () { go(1); });
     }
-    edges();
+    later();
     if (opts.autoplay) autoplay(row, go, opts.autoplay);
   }
 
@@ -114,17 +114,33 @@
     each('.slider.' + cls, function (row) { setupRow(row, ROWS[cls], ++rowCount); });
   });
 
+  /* The String. Phones have no margin for it, so they never fetch it. */
+  var strung = document.querySelector('main[data-np-string]');
+  var roomy = window.matchMedia('(min-width: 700px)');
+  function loadString() {
+    if (!strung || !roomy.matches) return;
+    var s = document.createElement('script');
+    s.src = strung.getAttribute('data-np-string');
+    document.body.appendChild(s);
+    strung = null;
+  }
+  loadString();
+  if (roomy.addEventListener) roomy.addEventListener('change', loadString);
+
   /* Artwork galleries */
   if ('ResizeObserver' in window) {
     each('.np-masonry', function (grid) {
-      var ro = new ResizeObserver(function (entries) {
+      // read every height before writing any, so a big gallery is only laid out once
+      function fit(figures) {
         var gap = parseFloat(getComputedStyle(grid).columnGap) || 24;
-        entries.forEach(function (e) {
-          e.target.style.gridRowEnd = 'span ' + Math.ceil((e.target.getBoundingClientRect().height + gap) / 2);
-        });
-      });
+        var heights = figures.map(function (f) { return f.getBoundingClientRect().height; });
+        figures.forEach(function (f, i) { f.style.gridRowEnd = 'span ' + Math.ceil((heights[i] + gap) / 2); });
+      }
+      var all = Array.prototype.slice.call(grid.querySelectorAll('figure'));
+      fit(all);  // before the switch, or the gallery collapses for a moment
       grid.classList.add('np-masonry-on');
-      each('figure', function (f) { ro.observe(f); }, grid);
+      var ro = new ResizeObserver(function (entries) { fit(entries.map(function (e) { return e.target; })); });
+      all.forEach(function (f) { ro.observe(f); });
     });
   }
 

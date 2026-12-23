@@ -31,7 +31,7 @@ jobs:
           path: |
             .photo-cache
             .webp-cache
-          key: pictures-${{ hashFiles('static/**/*.png', 'static/**/*.jpg', 'static/**/*.jpeg') }}
+          key: pictures-${{ hashFiles('build.py', 'static/**/*.png', 'static/**/*.jpg', 'static/**/*.jpeg') }}
           restore-keys: pictures-
       - run: python build.py
       - name: Check links
