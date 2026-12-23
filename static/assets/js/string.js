@@ -54,6 +54,7 @@
   var seed = hash(location.pathname);
   var svg = null;
   var geo = null;          // the current drawing: string, tangles, lookup tables
+  var layout = '';         // the page layout it was drawn for
   var drawnY = -Infinity;  // how far down the page the pen has drawn (main's coordinates)
   var target = -Infinity;
   var frame = 0;
@@ -103,6 +104,30 @@
         n1(p2[0]) + ' ' + n1(p2[1]);
     }
     return d;
+  }
+
+  // Points every `gap` px along smooth(pts), as {len, x, y}. Worked out from the curve here
+  // because asking the browser (getPointAtLength) walks the path from its start every time,
+  // which froze long pages for seconds.
+  function walk(pts, gap) {
+    var out = [{ len: 0, x: pts[0][0], y: pts[0][1] }], len = 0, next = gap, px = pts[0][0], py = pts[0][1];
+    for (var i = 0; i < pts.length - 1; i++) {
+      var p0 = pts[i - 1] || pts[i], p1 = pts[i], p2 = pts[i + 1], p3 = pts[i + 2] || p2;
+      var c1 = [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6];
+      var c2 = [p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6];
+      var n = Math.max(4, Math.ceil(Math.hypot(p2[0] - p1[0], p2[1] - p1[1]) / 2));
+      for (var k = 1; k <= n; k++) {
+        var q = bezier(p1, c1, c2, p2, k / n), d = Math.hypot(q[0] - px, q[1] - py);
+        while (d && len + d >= next) {
+          var f = (next - len) / d;
+          out.push({ len: next, x: px + (q[0] - px) * f, y: py + (q[1] - py) * f });
+          next += gap;
+        }
+        len += d; px = q[0]; py = q[1];
+      }
+    }
+    if (len > out[out.length - 1].len) out.push({ len: len, x: px, y: py });
+    return out;
   }
 
   function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
@@ -543,6 +568,13 @@
   function build() {
     var m = measure();
     if (!m) { teardown(); return; }
+    // Nothing has moved since the last drawing (pictures loading into space already kept for
+    // them, say): keep it.
+    var now = [m.width, m.height, m.left, m.right, m.contentRight].concat(m.items.map(function (it) {
+      return [it.left, it.right, it.top, it.bottom].map(Math.round);
+    })).join();
+    if (geo && now === layout) return;
+    layout = now;
     var rand = randomFrom(seed);
     var laneW = m.right - m.left;
     var s = clamp(laneW / 84, 0.95, 1.3);
@@ -654,11 +686,11 @@
     // Lookup tables: how much of the line is above any height, and where it is there.
     var total = pencil.getTotalLength(), total2 = pencil2.getTotalLength();
     var L = [], X = [], Y = [], M = [], top = -Infinity;
-    for (var len = 0; len <= total + 2.9; len += 3) {
-      var pt = pencil.getPointAtLength(Math.min(len, total));
+    var steps = walk(pts, 3), fit = total / steps[steps.length - 1].len;
+    steps.forEach(function (pt) {
       top = Math.max(top, pt.y);
-      L.push(Math.min(len, total)); X.push(pt.x); Y.push(pt.y); M.push(top);
-    }
+      L.push(pt.len * fit); X.push(pt.x); Y.push(pt.y); M.push(top);
+    });
     // In a loop the line doubles back, so spread the loop evenly over its height; otherwise
     // the part that comes back up would appear all at once.
     loops.forEach(function (lp) {
